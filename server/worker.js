@@ -7,12 +7,13 @@
 //   GET  /api/staff/orders            last 7 days and everything ahead
 //   POST /api/staff/orders/:id        { status: new | ready | collected | cancelled }
 //
-// The order rules (menu, prices, bake times, pickup days, cut-off) are the same
-// files the website uses: ../js/menu.js and ../js/rules.js. Prices are always
-// recomputed here; nothing the browser sends about money is trusted.
+// The order rules (the season's cakes, prices, pickup days, slots, deadline) are
+// the same files the website uses: ../js/season.js and ../js/rules.js. Prices
+// are always recomputed here; nothing the browser sends about money is trusted.
 //
 // Secrets: STAFF_PASSCODE (wrangler secret put STAFF_PASSCODE).
 // Vars:    ALLOWED_ORIGINS, comma-separated sites allowed to call this API.
+//          TEST_NOW, local tests only: pretend it is this date-time.
 
 import { checkOrder, STATUSES, localNow, addDays } from '../js/rules.js';
 
@@ -60,7 +61,7 @@ async function route(req, env) {
     const body = await readJson(req);
     if (!body) return json({ error: 'That order could not be read.' }, 400);
     if (body.website) return json({ error: 'That order could not be read.' }, 400); // hidden field filled: a bot
-    const check = checkOrder(body, Date.now());
+    const check = checkOrder(body, env.TEST_NOW ? Date.parse(env.TEST_NOW) : Date.now());
     if (!check.ok) return json({ errors: check.errors }, 400);
     const o = check.order;
     const now = new Date().toISOString();
@@ -72,7 +73,7 @@ async function route(req, env) {
           `INSERT INTO orders (id, code, created_at, updated_at, pickup_date, pickup_time, name, phone, notes, items, total, status)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
         ).bind(id, code, now, now, o.date, o.time, o.name, o.phone, o.notes, JSON.stringify(o.items), o.total).run();
-        return json({ order: { code, date: o.date, time: o.time, total: o.total } }, 201);
+        return json({ order: { code, date: o.date, slot: o.slot, time: o.time, total: o.total } }, 201);
       } catch (e) {
         if (!String(e).includes('UNIQUE')) throw e;
       }

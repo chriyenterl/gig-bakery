@@ -68,3 +68,10 @@
 @media (max-width: 860px) {
   .staff__mode { display: none; }
 }
+
+/* Classes the staff page borrows from the order sheet. */
+.docket__title { font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-xl); letter-spacing: -0.015em; line-height: 1.1; }
+.snap { display: inline; padding: 0; border: 0; background: none; cursor: pointer; color: var(--sc-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.ticket__msg { grid-column: 2 / -1; font-family: var(--sc-font-display); font-style: italic; color: var(--sc-accent); }
+.signin__form { background: #173029; }
+.ticket { background: #173029; }

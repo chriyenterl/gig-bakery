@@ -14,14 +14,14 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(SITE + '/');
-await page.waitForSelector('[data-menu] .item');
+await page.waitForSelector('[data-pick] li', { state: 'attached' });
 const api = await page.evaluate(() => window.LIMA_CONFIG.apiUrl);
 assert.match(api, /^https:\/\/lima-pagi-api\./);
 console.log('  ok  live page loads and uses', api);
 
 // From the live page's own origin, so CORS is tested the way a customer hits it.
 const refused = await page.evaluate(async (api) => {
-  const r = await fetch(api + '/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: [{ id: 'croissant', qty: 1 }], date: '', time: '07:00', name: '', phone: '' }) });
+  const r = await fetch(api + '/api/orders', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: [{ id: 'ribbon', qty: 1 }], date: '', slot: '', name: '', phone: '' }) });
   return { status: r.status, body: await r.json() };
 }, api);
 assert.equal(refused.status, 400);

@@ -7,9 +7,10 @@ WRANGLER="${WRANGLER:-wrangler}"
 PORT="${PORT:-8799}"
 STATE="$(mktemp -d)"
 TEST_PASS="test-$(od -An -N6 -tx1 /dev/urandom | tr -d ' \n')"
-export TEST_PASS
+TEST_NOW="${TEST_NOW:-2026-12-10T12:00:00+08:00}"
+export TEST_PASS TEST_NOW
 
-"$WRANGLER" dev --port "$PORT" --ip 127.0.0.1 --persist-to "$STATE" --var "STAFF_PASSCODE:$TEST_PASS" > "$STATE/dev.log" 2>&1 &
+"$WRANGLER" dev --port "$PORT" --ip 127.0.0.1 --persist-to "$STATE" --var "STAFF_PASSCODE:$TEST_PASS" --var "TEST_NOW:$TEST_NOW" > "$STATE/dev.log" 2>&1 &
 PID=$!
 trap 'kill $PID 2>/dev/null; rm -rf "$STATE"' EXIT
 

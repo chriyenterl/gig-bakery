@@ -1,8 +1,8 @@
 // The staff order list: New -> Ready -> Collected, a "to bake" count for the
 // chosen day, and a WhatsApp button that tells the customer it's ready.
 
-import { MENU, MENU_BY_ID } from './menu.js';
-import { fmtRM, fmtTime, fmtDate, localNow, addDays, parseTime, readyMessageLink } from './rules.js';
+import { MENU, MENU_BY_ID } from './season.js';
+import { fmtRM, fmtDate, localNow, addDays, slotLabel, readyMessageLink } from './rules.js';
 import { MODE, staffStatus, login, logout, listOrders, setStatus, clearDemo } from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -107,18 +107,17 @@ function render() {
   for (const o of pool) if (o.status !== 'cancelled') for (const it of o.items) need[it.id] = (need[it.id] || 0) + it.qty;
   const bake = MENU.filter((m) => need[m.id]);
   $('[data-bake]').hidden = !bake.length;
-  $('[data-bake-list]').innerHTML = bake.map((m) => `<li><b>${need[m.id]}</b>${esc(m.name)} <span class="docket__small">by ${fmtTime(m.ready)}</span></li>`).join('');
+  $('[data-bake-list]').innerHTML = bake.map((m) => `<li><b>${need[m.id]}</b>${esc(m.name)} <span class="docket__small">${esc(m.size)}</span></li>`).join('');
 
   const list = pool.filter((o) => o.status === tab).sort((a, b) => (a.date + pad(a.time)).localeCompare(b.date + pad(b.time)));
   $('[data-empty]').hidden = list.length > 0;
   $('[data-orders]').innerHTML = list.map(ticket).join('');
 }
 
-const pad = (t) => String(typeof t === 'number' ? t : parseTime(t)).padStart(4, '0');
+const pad = (t) => String(Number(t) || 0).padStart(4, '0');
 
 function ticket(o) {
-  const time = typeof o.time === 'number' ? o.time : parseTime(o.time);
-  const items = o.items.map((it) => `<li><span class="q">${it.qty}×</span><span>${esc(it.name || (MENU_BY_ID[it.id] || {}).name)}</span><span>${fmtRM(it.total)}</span></li>`).join('');
+  const items = o.items.map((it) => `<li><span class="q">${it.qty}×</span><span>${esc(it.name || (MENU_BY_ID[it.id] || {}).name)}</span><span>${fmtRM(it.total)}</span>${it.msg ? `<span class="ticket__msg">Board: “${esc(it.msg)}”</span>` : ''}</li>`).join('');
   const phone = String(o.phone || '');
   const acts = {
     new: `<button class="cta" data-set="ready">Mark ready</button><button class="cta cta--ghost" data-set="cancelled">Cancel</button>`,
@@ -127,7 +126,7 @@ function ticket(o) {
     cancelled: `<button class="cta cta--ghost" data-set="new">Restore</button>`,
   }[o.status] || '';
   return `<article class="ticket" data-id="${esc(o.id)}" data-status="${esc(o.status)}">
-    <div class="ticket__top"><span class="ticket__code">${esc(o.code)}</span><span class="ticket__when">${esc(fmtDate(o.date))}<br>${esc(fmtTime(time))}</span></div>
+    <div class="ticket__top"><span class="ticket__code">${esc(o.code)}</span><span class="ticket__when">${esc(fmtDate(o.date))}<br>${esc(slotLabel(Number(o.time)))}</span></div>
     <div class="ticket__who"><strong>${esc(o.name)}</strong><a href="tel:+${esc(phone)}">+${esc(phone)}</a></div>
     <ul class="ticket__items">${items}</ul>
     <div class="ticket__total"><span>Pay at counter</span><span>${fmtRM(o.total)}</span></div>

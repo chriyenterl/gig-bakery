@@ -1,5 +1,8 @@
 # Lima Pagi: a sample bakery ordering site
 
+**Now: the Christmas season** (pre-order until 23 Dec, collect 23 to 26 Dec). The everyday
+bakery page is kept as git tag `everyday-v1`.
+
 A scroll-driven ordering website for an invented bakery, built with the ScrollCraft skill.
 Customers pick bread and pastry, choose a pickup day and time, and place the order.
 Staff see orders on `orders.html` as **New → Ready → Collected**, with a "to bake" count
@@ -8,7 +11,7 @@ counter; nothing is charged online.
 
 | Page | What it is |
 |---|---|
-| `index.html` | The customer site: the loaf in front of the oven, the 4am fire, the shelf that fills as the clock runs, then the menu and the order docket |
+| `index.html` | The Christmas page: the ribbon cake on the table, the slow pass down the table of six, the message piped on a plaque, then the deadline. Ordering is a sheet that opens over the page |
 | `orders.html` | The staff order list (passcode sign-in when it runs on the server) |
 | `credits.html` | Photo and video credits |
 
@@ -21,9 +24,11 @@ counter; nothing is charged online.
   in `server/wrangler.toml`. The staff passcode is a Cloudflare secret
   (`wrangler secret put STAFF_PASSCODE`), never a file.
 
-The menu, prices and bake times live in **one** file, `js/menu.js`. The order rules
-(pickup days, the 9pm cut-off, "is it out of the oven by then") live in `js/rules.js`.
-The website, the demo and the server all use those same two files.
+**Everything seasonal is in one file, `js/season.js`**: the cakes, sizes, prices, pickup
+days, time slots and the order deadline. The order rules are in `js/rules.js`. The website,
+the demo, the staff list and the server all use those same two files, so changing a price
+or a date there changes it everywhere (publish the site and redeploy the server).
+After the deadline the order sheet closes by itself and the page shows `closedNote`.
 
 ## Try it on this computer
 
@@ -39,16 +44,17 @@ Then open http://127.0.0.1:4500.
 PATH=~/.gig-tools/node/bin:$PATH WRANGLER=~/.gig-tools/wrangler/node_modules/.bin/wrangler sh server/tests/run.sh
 ```
 
-Runs the server locally against a throwaway database (13 checks: pricing, pickup times,
-bot field, sign-in, lockout, status changes). `server/tests/e2e.mjs` drives the real page
+Runs the server locally against a throwaway database with a fixed test date (14 checks:
+pricing, pickup days and slots, plaque messages, bot field, sign-in, lockout, status
+changes, the deadline). `server/tests/e2e.mjs` drives the real page
 and staff list in Chrome against a local server.
 
 ScrollCraft's own checker (`shoot.mjs`) was run at 1440×900, 390×844, 360×640 and with
-reduced motion: no dead scroll, the clip keeps moving, all text over photos and video
-clears 4.5:1.
+reduced motion: no dead scroll, all text over the photos clears 4.5:1.
 
 ## Files
 
-- `BRIEF.md`: the design brief (grammar, feeling curve, peak, signature move)
-- `assets/`: web images and the two video encodes. `src-assets/` (originals) is not committed.
+- `BRIEF-christmas.md`: this season's design brief. `BRIEF-everyday.md`: the everyday page's.
+- `assets/xmas/`: web-sized cut-outs. The original photos (`christmas-photos/`) and
+  `src-assets/` are not uploaded.
 - `scrollcraft.js`, `scrollcraft.css`: the ScrollCraft engine, unedited

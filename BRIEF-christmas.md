@@ -1,0 +1,91 @@
+# Lima Pagi Christmas: brief
+
+**Self-authored under explicit creative delegation**, on the owner's own photos.
+On 2026-12-03 the owner asked to make the bakery site "specifically for Christmas cakes this
+Christmas season, then maybe change as the season goes", sent six cake photos, and chose:
+keep the Lima Pagi sample name; sample names and prices; pickup **23 to 26 December**;
+"pre order till 23rd Dec. 24th onwards ready made cakes available at outlets while stock lasts".
+
+Read as rules (authored where the answer left a gap):
+- Pre-orders are open until **23 Dec, 11:59pm** (Malaysia time). From 24 Dec the order sheet
+  closes by itself and the page says ready-made cakes are at the outlets while stock lasts.
+- A pickup day must be at least **one day after** the order (authored: cakes need a day).
+- Pickup slots 10am to 6pm in two-hour windows (authored). Pay when you collect.
+- Everything seasonal lives in `js/season.js`. The everyday page is kept as git tag `everyday-v1`.
+
+## The eight topics (authored)
+
+1. **Vibe**: a lantern-lit table on Christmas Eve. Warm, generous, a little old-fashioned.
+   References: the owner's own photographs (one consistent set: wood table, lanterns, plaid,
+   pine, fairy lights); a cake box tied with baker's twine; a handwritten gift tag.
+2. **Journey**: the ribbon cake on the table; the slow pass down the whole table of six;
+   your own words piped onto a plaque; the deadline and the button.
+3. **Energy**: soft open, the biggest movement in the middle (the table), quiet and personal
+   after it, a firm close.
+4. **Feeling and the moment**: see the curve. The moment: *the camera slid down a candle-lit
+   table past all six cakes.*
+5. **The thing no other site does**: you type the message for the cake board and watch it
+   appear, piped, on a chocolate plaque on that cake.
+6. **Range**: warm and festive, not minimal. Deep pine, ivory, one gold accent. Red stays in
+   the photographs.
+7. **World**: distinct scenes.
+8. **Assets**: the owner's six photos, cut out with Apple Vision; background lights and a
+   pine-and-berries branch cropped from the same photos. Nothing generated, nothing paid.
+
+## Grammar: Filmic one-shot
+
+A seasonal launch with one arc: it is Christmas, here are the six, order before the 23rd.
+The visitor should feel carried, not navigating. Why the others lost:
+- *Gallery*: the everyday page already is one (fingerprint gate), and six cakes are few
+  enough to show as one moving scene rather than an index.
+- *Chaptered editorial*: nothing long-form to read.
+- *Live surface*: the product is cake.
+- *Continuous world*: needs generated footage.
+- *Typographic poster*: cake sells on photographs.
+- *Split stage*: no two-sided argument.
+- *Rhythmic cutlist*: Christmas Eve is slow, not a pulse.
+
+Ordering is a **sheet that opens over the page** (a dialog), not page chrome, so the page
+itself stays one shot with one entry point: the bar's "Pre-order" button.
+
+## Feeling curve
+
+```
+1  Warmth     the ribbon cake on the table, lights soft behind, the title tucked behind the cake   (pin, layered planes)
+   -- authored silence: the table act opens dark, lights fading up --
+2  Delight    a slow slide down a candle-lit table past all six cakes, branches sweeping by       (pan + depth)  PEAK
+3  Intimacy   "Merry Christmas, Mak" pipes itself onto a chocolate plaque                         (flow + reveal, bespoke)
+4  Resolve    the date, the deadline, one button, holding                                          (pin, spotlight, magnet)
+```
+
+**Peak**: *"the camera slid all the way down a candle-lit table past every cake."* Act 2,
+largest span (3.6).
+
+**It's the site where** you type your message and see it piped onto your cake's chocolate plaque.
+
+## Signature move
+
+**Your message, piped.** In the order sheet each cake line has a board message (up to 24
+characters). As you type, the cake you are writing for appears with a dark chocolate plaque
+and your words in white-chocolate script on it. Act 3 shows the same plaque writing a sample
+message on scroll, so the order sheet answers what the page promised.
+
+## Palette and type
+
+Pine `#0F201B`, surface `#173029`, ivory `#F7F1E6`, tinted soft ink `#B9C7BF`, one accent
+gold `#E9B85C` with ink `#1E1405`. Fraunces (display; its italic is the plaque script) and
+Geist (text). Serif because this is a heritage, once-a-year occasion, not because serif
+means premium.
+
+## Fingerprint gate against `lima-pagi`
+
+| Dimension | lima-pagi | lima-pagi-christmas | Differs |
+|---|---|---|---|
+| Grammar | Gallery | Filmic one-shot | yes |
+| Nav | object index by oven time | wordmark + one Pre-order button that opens the sheet | yes |
+| Hero | loaf before an oven, planes drift | cake on a table, rack focus, title behind the cake | partly (both layered) |
+| Act shape | pin > scrub > pin > flow, 4 acts, 9.4vh | pin > pan > flow > pin, 4 acts | yes |
+| Close | sticky docket beside the menu | pinned close, spotlight, magnetic CTA, order in a sheet | yes |
+| Signature | pickup oven clock | message piped on a plaque | yes |
+
+Five of six differ. Passes.
