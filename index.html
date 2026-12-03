@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lima Pagi · bread and pastry, baked from five</title>
+<meta name="description" content="A sample bakery. Order tonight, we bake from 5am, you collect from 6:30. Pay when you collect.">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F17'/><circle cx='16' cy='18' r='7' fill='%23FF9A4D'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400..600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="image" href="assets/loaf-960.webp">
+<script src="config.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#menu">Skip to the menu</a>
+<div class="sc-grain" aria-hidden="true"></div>
+<div class="dawn" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="bar__mark" href="#top" aria-label="Lima Pagi, back to top">Lima Pagi</a>
+  <a class="bar__order" href="#menu" data-bar-order>Order for pickup</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 · CURIOSITY. Object one in front of the oven. Pinned; the planes are
+       moved by js/page.js from this act's --sc-p, never by the engine. -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.7" data-sc-drift="#0B0F17" data-hero>
+    <div data-sc-stage class="hero__stage">
+      <div class="hero__far" data-plane="far"><img src="assets/oven-2000.webp" width="2000" height="1333" alt=""></div>
+      <div class="hero__glow" data-plane="glow" aria-hidden="true"></div>
+      <h1 class="hero__mark" data-plane="mark">Lima Pagi</h1>
+      <div class="hero__bench" aria-hidden="true"></div>
+      <figure class="hero__subject" data-plane="subject">
+        <span class="hero__shadow" aria-hidden="true"></span>
+        <img src="assets/loaf-960.webp" width="960" height="714" alt="A round country sourdough loaf, scored and dusted with flour">
+      </figure>
+      <div class="hero__dust" data-plane="dust" aria-hidden="true"><img src="assets/dust.webp" width="900" height="1313" alt=""></div>
+      <div class="hero__near" data-plane="near" aria-hidden="true"><img src="assets/croissant-960.webp" width="960" height="330" alt=""></div>
+      <div class="hero__band" aria-hidden="true"></div>
+      <div class="hero__veil" data-plane="veil" aria-hidden="true"></div>
+
+      <div class="hero__copy" data-sc-cue="0 0.9 0 0.1">
+        <p class="hero__fact">Bread and pastry baked from five. Order by 9pm, collect from 6:30am.</p>
+        <dl class="label label--hero">
+          <dt class="label__name">Country sourdough</dt>
+          <dd><span class="label__k">Ready</span> 5:10am</dd>
+          <dd><span class="label__k">Price</span> RM 18.00</dd>
+        </dl>
+        <a class="cta" href="#menu">Order for pickup</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · HEAT. The one clip on the page. -->
+  <section class="night" data-sc-act="scrub" data-sc-span="2.2" data-sc-dwell="0.3" data-sc-drift="#07090D">
+    <div data-sc-stage>
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/fire-poster-m.webp">
+        <img class="sc-stage__poster" src="assets/fire-poster.webp" alt="">
+      </picture>
+      <video data-sc-scrub data-sc-src="assets/fire.mp4" data-sc-src-mobile="assets/fire-m.mp4" muted playsinline></video>
+      <div class="sc-scrim sc-scrim--lead night__scrim" aria-hidden="true"></div>
+      <div class="sc-copy sc-copy--lead night__copy" data-sc-cue="0.12 0.84 0.16 0.1">
+        <h2 class="sc-display sc-display--lg">Four in the morning.</h2>
+        <p class="sc-body night__body">The oven has been burning since three. What you order tonight goes in from here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · DELIGHT (PEAK). The clock runs 4:30 to 7:40 and the batch lands on
+       the shelf in oven order. Built by js/page.js from js/menu.js. The first
+       ~12% is authored silence: dark stage, empty shelf, clock at 4:30. -->
+  <section class="batch" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#0A0D14" data-batch>
+    <div data-sc-stage class="batch__stage" data-sc-verify-state="4:30|0">
+      <div class="batch__light" aria-hidden="true"></div>
+      <p class="batch__clock" aria-hidden="true"><span data-clock>4:30</span><span class="batch__ampm">am</span></p>
+      <h2 class="batch__title" data-sc-cue="0.07 0.97 0.06 0.03">Tomorrow's batch, in the order it comes out.</h2>
+      <ol class="batch__shelf" data-shelf aria-label="Tomorrow's batch by oven time"></ol>
+    </div>
+  </section>
+
+  <!-- 4 + 5 · APPETITE, then ASSURANCE. The collection and the order plate. -->
+  <section class="order" id="menu" data-sc-drift="#0B0F17" aria-labelledby="menu-title">
+    <div class="order__grid">
+      <header class="order__head">
+        <h2 id="menu-title" class="sc-display sc-display--md">Order for tomorrow</h2>
+        <p class="order__fact">Order by 9pm. Collect from 6:30am. Pay when you collect.</p>
+      </header>
+
+      <nav class="index" aria-label="Menu by oven time">
+        <p class="index__title">By oven time</p>
+        <ol class="index__list" data-index></ol>
+      </nav>
+
+      <ul class="menu" data-menu data-sc-in data-sc-stagger="50"></ul>
+      <noscript><p class="order__fact">This order page needs JavaScript switched on.</p></noscript>
+
+      <aside class="docket" id="order" aria-labelledby="docket-title">
+        <form class="docket__form" method="post" action="#" novalidate data-form>
+          <div class="docket__head">
+            <h2 id="docket-title" class="docket__title">Your order</h2>
+            <p class="docket__count" data-count>Nothing yet</p>
+          </div>
+
+          <ol class="docket__lines" data-lines aria-live="polite"></ol>
+          <p class="docket__empty" data-empty>Add something from the menu. It shows up here.</p>
+          <p class="docket__total"><span>Total</span> <strong data-total>RM 0.00</strong></p>
+          <p class="field__error" data-error="items" role="alert"></p>
+
+          <fieldset class="field days">
+            <legend class="field__label">Collect on</legend>
+            <div class="days__list" data-days></div>
+            <p class="field__error" data-error="date" role="alert"></p>
+          </fieldset>
+
+          <div class="field pickup" data-pickup>
+            <label class="field__label" for="pickup-time">Collect at <output class="pickup__out" for="pickup-time" data-time-out>7:00am</output></label>
+            <input class="pickup__range" id="pickup-time" type="range" min="390" max="660" step="10" value="420" data-time aria-describedby="pickup-status">
+            <div class="pickup__scale" aria-hidden="true"><span>6:30</span><span>7:30</span><span>8:30</span><span>9:30</span><span>11:00</span></div>
+            <ul class="mini" data-mini aria-hidden="true"></ul>
+            <p class="pickup__status" id="pickup-status" data-time-status>Add something and see what's out by then.</p>
+            <p class="field__error" data-error="time" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-name">Name</label>
+            <input class="field__input" id="f-name" name="name" autocomplete="name" maxlength="60" required>
+            <p class="field__error" data-error="name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-phone">WhatsApp number</label>
+            <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 6789" maxlength="20" required>
+            <p class="field__error" data-error="phone" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-notes">Notes <span class="field__opt">(optional)</span></label>
+            <textarea class="field__input" id="f-notes" name="notes" rows="2" maxlength="300" placeholder="Slice the milk loaf, please"></textarea>
+            <p class="field__error" data-error="notes" role="alert"></p>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <button class="cta cta--wide" type="submit" data-submit>Place order</button>
+          <p class="field__error" data-error="form" role="alert"></p>
+          <p class="docket__small">Pay at the counter when you collect. We'll WhatsApp you when it's ready.</p>
+        </form>
+
+        <div class="docket__done" data-done hidden tabindex="-1">
+          <p class="stamp" aria-hidden="true">Ordered</p>
+          <h2 class="docket__title">Order <span data-done-code>LP-0000</span> is in.</h2>
+          <p class="docket__doneline" data-done-when></p>
+          <p class="docket__small" data-done-mode></p>
+          <button class="cta cta--ghost" type="button" data-again>Start another order</button>
+        </div>
+      </aside>
+
+      <footer class="foot">
+        <p><strong>Lima Pagi is a sample bakery.</strong> It was made to show what an ordering site built with ScrollCraft can do. The menu, prices and times are made up, and nothing is charged.</p>
+        <p>Photos from Unsplash and video from Pexels, used under their free licences. <a href="credits.html">Credits</a> · <a href="orders.html">Staff order list</a></p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lima Pagi · order list</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F17'/><circle cx='16' cy='18' r='7' fill='%23FF9A4D'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400..600&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/staff.css">
+<script src="config.js"></script>
+</head>
+<body class="staff">
+
+<header class="bar bar--staff">
+  <a class="bar__mark" href="index.html">Lima Pagi</a>
+  <p class="staff__mode" data-mode></p>
+  <button class="bar__order" type="button" data-signout hidden>Sign out</button>
+</header>
+
+<main class="staff__main">
+  <section class="signin" data-signin hidden aria-labelledby="signin-title">
+    <form class="signin__form" data-signin-form>
+      <h1 id="signin-title" class="docket__title">Staff sign in</h1>
+      <p class="docket__small">Use the staff passcode for the order list.</p>
+      <div class="field">
+        <label class="field__label" for="passcode">Passcode</label>
+        <input class="field__input" id="passcode" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <p class="field__error" data-signin-error role="alert"></p>
+      </div>
+      <button class="cta cta--wide" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section class="board" data-board hidden aria-labelledby="board-title">
+    <div class="board__head">
+      <h1 id="board-title" class="sc-display sc-display--md">Orders</h1>
+      <p class="board__updated" data-updated aria-live="polite"></p>
+    </div>
+
+    <div class="board__filters">
+      <div class="chips" role="group" aria-label="Pickup day" data-days></div>
+      <div class="tabs" role="tablist" aria-label="Order status" data-tabs></div>
+    </div>
+
+    <section class="bake" data-bake aria-labelledby="bake-title">
+      <h2 id="bake-title" class="bake__title">To bake</h2>
+      <ul class="bake__list" data-bake-list></ul>
+    </section>
+
+    <div class="orders" data-orders></div>
+    <p class="orders__empty" data-empty hidden>No orders here yet.</p>
+    <p class="docket__small" data-demo-tools hidden><button class="snap" type="button" data-clear>Clear the demo orders in this browser</button></p>
+  </section>
+</main>
+
+<script type="module" src="js/staff.js"></script>
+</body>
+</html>
