@@ -1,16 +1,13 @@
 /* The staff order list: a working surface on the same tokens. No scroll scenes. */
 
 .staff { min-height: 100svh; }
-.bar--staff { background: color-mix(in oklab, var(--sc-canvas) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sc-hairline); }
+.bar--staff { position: fixed; inset: 0 0 auto; }
 .staff__mode { margin-right: auto; margin-left: var(--sc-4); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
 .staff__mode:not(:empty) { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--sc-hairline-strong); }
 .staff__main { max-width: 72rem; margin-inline: auto; padding: calc(var(--bar-h) + var(--sc-7)) var(--sc-gutter) var(--sc-9); }
 
 .signin { display: grid; place-items: center; min-height: 60svh; }
-.signin__form {
-  width: min(100%, 24rem); display: grid; gap: var(--sc-4); padding: var(--sc-6);
-  border-radius: var(--sc-r-md); background: #1a2131; border: 1px solid var(--sc-hairline); box-shadow: var(--sc-e3), var(--sc-edge);
-}
+.signin__form { width: min(100%, 24rem); display: grid; gap: var(--sc-4); padding: var(--sc-6); background: var(--paper); border: 1px solid var(--line); }
 
 .board__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sc-4); flex-wrap: wrap; margin-bottom: var(--sc-5); }
 .board__updated { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); font-variant-numeric: tabular-nums; }
@@ -46,7 +43,7 @@
 .ticket {
   display: grid; gap: var(--sc-3); align-content: start;
   padding: var(--sc-5); border-radius: var(--sc-r-md);
-  background: #1a2131; border: 1px solid var(--sc-hairline); box-shadow: var(--sc-e2), var(--sc-edge);
+  background: var(--paper); border: 1px solid var(--line);
 }
 .ticket[data-status="ready"] { border-color: color-mix(in oklab, var(--sc-accent) 45%, transparent); }
 .ticket[data-status="collected"], .ticket[data-status="cancelled"] { opacity: 0.72; }
@@ -63,7 +60,7 @@
 .ticket__status { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); text-transform: uppercase; letter-spacing: var(--sc-track-wide); }
 .ticket__actions { display: flex; flex-wrap: wrap; gap: var(--sc-2); margin-top: var(--sc-1); }
 .ticket__actions .cta { min-height: 42px; padding: 0 var(--sc-4); font-size: var(--sc-t-sm); }
-.wa { background: #187a4a !important; color: #fff !important; }
+.wa { background: #187a4a !important; color: #fff !important; border-color: transparent !important; }
 
 @media (max-width: 860px) {
   .staff__mode { display: none; }
@@ -73,5 +70,18 @@
 .docket__title { font-family: var(--sc-font-display); font-weight: 600; font-size: var(--sc-t-xl); letter-spacing: -0.015em; line-height: 1.1; }
 .snap { display: inline; padding: 0; border: 0; background: none; cursor: pointer; color: var(--sc-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .ticket__msg { grid-column: 2 / -1; font-family: var(--sc-font-display); font-style: italic; color: var(--sc-accent); }
-.signin__form { background: #173029; }
-.ticket { background: #173029; }
+
+/* The staff buttons use the page's one button style. */
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: var(--r); border: 1px solid transparent; background: var(--accent); color: var(--accent-ink); font: 500 15px/1 var(--text); cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--ease), background-color 160ms var(--ease); }
+.cta:active { transform: translateY(1px) scale(0.98); }
+.cta--ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+@media (hover: hover) and (pointer: fine) { .cta:hover { transform: translateY(-1px); } .cta:not(.cta--ghost):not(.wa):hover { background: var(--accent-hover); } .cta--ghost:hover { border-color: var(--ink); } }
+.chip, .tab { background: #fff; }
+.chip[aria-pressed="true"], .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.bake { background: var(--surface); border-color: var(--line); border-radius: 0; }
+.bake__list b { color: var(--accent); }
+.ticket__when, .ticket__items .q { color: var(--accent); }
+.ticket__notes { background: var(--surface); }
+.ticket__msg { color: var(--accent); }
+.staff__main { padding-top: calc(var(--bar-h) + 48px); }
+.board__head .sc-display { font-family: var(--display); font-weight: 350; letter-spacing: -0.02em; }

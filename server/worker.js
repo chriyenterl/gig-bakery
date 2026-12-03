@@ -1,4 +1,4 @@
-// Lima Pagi order server: a Cloudflare Worker with one D1 database.
+// Walnut Bakery order server: a Cloudflare Worker with one D1 database.
 //
 //   POST /api/orders                  a customer places an order (no sign-in)
 //   POST /api/staff/login             staff passcode -> token (30 days)
@@ -16,6 +16,7 @@
 //          TEST_NOW, local tests only: pretend it is this date-time.
 
 import { checkOrder, STATUSES, localNow, addDays } from '../js/rules.js';
+import { SEASON } from '../js/season.js';
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS orders (
@@ -67,7 +68,7 @@ async function route(req, env) {
     const now = new Date().toISOString();
     const id = crypto.randomUUID();
     for (let attempt = 0; attempt < 6; attempt++) {
-      const code = 'LP-' + String(1000 + rand(9000));
+      const code = SEASON.codePrefix + '-' + String(1000 + rand(9000));
       try {
         await env.DB.prepare(
           `INSERT INTO orders (id, code, created_at, updated_at, pickup_date, pickup_time, name, phone, notes, items, total, status)

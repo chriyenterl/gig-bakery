@@ -45,7 +45,7 @@ await page.fill('#f-phone', '019 876 5432');
 await page.click('[data-submit]');
 await page.waitForSelector('[data-done]:not([hidden])');
 const code = (await page.textContent('[data-done-code]')).trim();
-assert.match(code, /^LP-\d{4}$/);
+assert.match(code, /^WB-\d{4}$/);
 console.log('  ok  customer pre-ordered', code, '-', await page.textContent('[data-done-when]'));
 
 const staff = await ctx.newPage();

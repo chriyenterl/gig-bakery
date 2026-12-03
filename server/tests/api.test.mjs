@@ -43,7 +43,7 @@ let code;
 await check('a good order is saved and priced by the server', async () => {
   const r = await call('/api/orders', { method: 'POST', body: { ...good, total: 1 } });
   assert.equal(r.status, 201, JSON.stringify(r.data));
-  assert.match(r.data.order.code, /^LP-\d{4}$/);
+  assert.match(r.data.order.code, /^WB-\d{4}$/);
   assert.equal(r.data.order.total, 13800 + 2 * 11800);
   code = r.data.order.code;
 });

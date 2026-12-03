@@ -3,12 +3,13 @@
 // browser only, so the page and the staff list can be tried with nothing set up.
 
 import { checkOrder, STATUSES } from './rules.js';
+import { SEASON } from './season.js';
 
 const API = ((window.LIMA_CONFIG && window.LIMA_CONFIG.apiUrl) || '').replace(/\/+$/, '');
 export const MODE = API ? 'server' : 'demo';
 
-const DEMO_KEY = 'lima-pagi-demo-v1';
-const TOKEN_KEY = 'lima-pagi-staff-token';
+const DEMO_KEY = 'walnut-demo-v1';
+const TOKEN_KEY = 'walnut-staff-token';
 
 function readDemo() {
   try { return JSON.parse(localStorage.getItem(DEMO_KEY)) || { orders: [] }; }
@@ -20,10 +21,10 @@ function writeDemo(db) {
 }
 function newCode(taken) {
   for (let i = 0; i < 50; i++) {
-    const c = 'LP-' + String(1000 + Math.floor(Math.random() * 9000));
+    const c = SEASON.codePrefix + '-' + String(1000 + Math.floor(Math.random() * 9000));
     if (!taken.has(c)) return c;
   }
-  return 'LP-' + Date.now().toString().slice(-6);
+  return SEASON.codePrefix + '-' + Date.now().toString().slice(-6);
 }
 
 async function api(path, opts = {}) {

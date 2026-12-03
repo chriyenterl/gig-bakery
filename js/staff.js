@@ -152,6 +152,6 @@ document.addEventListener('click', async (e) => {
   }
 });
 
-addEventListener('storage', (e) => { if (MODE === 'demo' && e.key && e.key.startsWith('lima-pagi-demo')) refresh(); });
+addEventListener('storage', (e) => { if (MODE === 'demo' && e.key && e.key.startsWith('walnut-demo')) refresh(); });
 
 start();

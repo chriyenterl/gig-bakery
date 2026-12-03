@@ -1,9 +1,11 @@
-# Lima Pagi: a sample bakery ordering site
+# Walnut Bakery: Christmas cake pre-orders
 
 **Now: the Christmas season** (pre-order until 23 Dec, collect 23 to 26 Dec). The everyday
 bakery page is kept as git tag `everyday-v1`.
 
-A scroll-driven ordering website for an invented bakery, built with the ScrollCraft skill.
+A scroll-driven ordering website for Walnut Bakery, built with the ScrollCraft skill and styled
+with tasteskill (minimal, warm browns, the bakery's own logo). It started as the sample
+bakery "Lima Pagi".
 Customers pick bread and pastry, choose a pickup day and time, and place the order.
 Staff see orders on `orders.html` as **New → Ready → Collected**, with a "to bake" count
 for the day and a WhatsApp button to tell the customer it's ready. Payment happens at the
@@ -11,7 +13,7 @@ counter; nothing is charged online.
 
 | Page | What it is |
 |---|---|
-| `index.html` | The Christmas page: the ribbon cake on the table, the slow pass down the table of six, the message piped on a plaque, then the deadline. Ordering is a sheet that opens over the page |
+| `index.html` | The Christmas page: the hero photograph wipes in; the six cakes wipe up one over another as you scroll (tap a name to jump); type a message and see it piped on a plaque; collecting; the deadline with a live countdown. Ordering is a sheet over the page; each cake opens up close |
 | `orders.html` | The staff order list (passcode sign-in when it runs on the server) |
 | `credits.html` | Photo and video credits |
 

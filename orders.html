@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lima Pagi · order list</title>
+<title>Walnut Bakery · order list</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0F201B">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F201B'/><circle cx='16' cy='18' r='7' fill='%23E9B85C'/></svg>">
+<meta name="theme-color" content="#845A50">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23845A50'/><ellipse cx='16' cy='16' rx='11' ry='8' fill='none' stroke='%23F4EDE4' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Geist:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Figtree:wght@400..600&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="css/christmas.css">
 <link rel="stylesheet" href="css/staff.css">
@@ -18,9 +18,9 @@
 <body class="staff">
 
 <header class="bar bar--staff">
-  <a class="bar__mark" href="index.html">Lima Pagi</a>
+  <a class="mark" href="index.html" data-mark><img src="assets/brand/logo-brown.webp" width="360" height="291" alt="Walnut Bakery"></a>
   <p class="staff__mode" data-mode></p>
-  <button class="bar__order" type="button" data-signout hidden>Sign out</button>
+  <button class="btn btn--ghost bar__order" type="button" data-signout hidden>Sign out</button>
 </header>
 
 <main class="staff__main">
@@ -33,7 +33,7 @@
         <input class="field__input" id="passcode" type="password" inputmode="numeric" autocomplete="current-password" required>
         <p class="field__error" data-signin-error role="alert"></p>
       </div>
-      <button class="cta cta--wide" type="submit">Sign in</button>
+      <button class="btn btn--primary btn--wide" type="submit">Sign in</button>
     </form>
   </section>
 

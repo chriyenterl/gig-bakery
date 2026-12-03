@@ -1,109 +1,146 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="place">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lima Pagi · Christmas cakes, made to order</title>
-<meta name="description" content="Six Christmas cakes from a sample bakery. Pre-order by 23 December, collect 23 to 26 December. Pay when you collect.">
-<meta name="theme-color" content="#0F201B">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230F201B'/><circle cx='16' cy='18' r='7' fill='%23E9B85C'/></svg>">
+<title>Christmas cakes to pre-order · Walnut Bakery</title>
+<meta name="description" content="Six Christmas cakes from Walnut Bakery. Pre-order by 23 December, collect 23 to 26 December, pay when you collect.">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#845A50">
+<meta property="og:title" content="Christmas cakes to pre-order · Walnut Bakery">
+<meta property="og:description" content="Six Christmas cakes. Pre-order by 23 December, collect 23 to 26 December.">
+<meta property="og:image" content="assets/xmas/photo-ribbon-1200.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23845A50'/><ellipse cx='16' cy='16' rx='11' ry='8' fill='none' stroke='%23F4EDE4' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Geist:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Figtree:wght@400..600&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="css/christmas.css">
-<link rel="preload" as="image" href="assets/xmas/ribbon-900.webp">
+<link rel="preload" as="image" href="assets/xmas/photo-ribbon-1200.webp">
 <script src="config.js"></script>
 </head>
-<body>
+<body class="enter">
+<!-- Walnut Bakery, Christmas 2026. tasteskill place (bakery): oat ground, walnut ink, the
+     logo's brown as the one accent (contrast checked with start.mjs brand), Fraunces /
+     Figtree, square photographs, flat grounds. ScrollCraft scenes: hero (flow, the photo
+     wipes in and pushes in), the six (pin, each photograph wipes up over the last: the
+     peak), your message (flow, interactive, wipe), collecting (flow, wipe), close (pin). -->
 
 <a class="skip" href="#cakes">Skip to the cakes</a>
-<div class="sc-grain" aria-hidden="true"></div>
+
+<p class="notice"><span data-notice-text>Christmas pre-orders are open until 23 December. Collect 23 to 26 December.</span></p>
 
 <header class="bar">
-  <a class="bar__mark" href="#top" aria-label="Lima Pagi Christmas, back to top">Lima Pagi <span>Christmas</span></a>
-  <button class="bar__order" type="button" data-open-sheet>Pre-order<span class="num" data-bar-count></span></button>
+  <a class="mark" href="#top" data-mark>
+    <img src="assets/brand/logo-brown.webp" width="360" height="291" alt="Walnut Bakery, back to top">
+  </a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#cakes">The cakes</a>
+    <a href="#message">Your message</a>
+    <a href="#collect">Collecting</a>
+  </nav>
+  <button class="btn btn--primary bar__order" type="button" data-open-sheet>Pre-order a cake<span class="bar__num" data-bar-count></span></button>
 </header>
 
 <main id="top">
 
-  <!-- 1 · WARMTH. The ribbon cake on the table. Pinned; the planes are moved
-       by js/christmas.js from this act's --sc-p. -->
-  <section class="hero" data-sc-act="pin" data-sc-span="2" data-sc-drift="#0F201B" data-hero>
-    <div data-sc-stage class="hero__stage">
-      <div class="hero__far" data-plane="far"><img src="assets/xmas/bokeh.webp" width="1600" height="282" alt=""></div>
-      <div class="lights" data-plane="lights" aria-hidden="true"></div>
-      <h1 class="hero__title" data-plane="title">Christmas, <em>made to order.</em></h1>
-      <div class="hero__table" aria-hidden="true"></div>
-      <figure class="hero__cake" data-plane="cake">
-        <span class="shadow" aria-hidden="true"></span>
-        <img src="assets/xmas/ribbon-900.webp" width="900" height="729" alt="A white rectangular Christmas cake piped with cream swags, tied with red satin bows and topped with a gold Merry Christmas sign">
-      </figure>
-      <div class="hero__near" data-plane="near" aria-hidden="true"><img src="assets/xmas/foliage.webp" width="376" height="425" alt=""></div>
-      <div class="hero__band" aria-hidden="true"></div>
-      <div class="hero__veil" data-plane="veil" aria-hidden="true"></div>
-      <div class="hero__copy" data-sc-cue="0 0.82 0 0.12">
-        <p class="hero__lede">Six cakes for the Christmas table. Pre-order by 23 December, collect 23 to 26 December.</p>
-        <button class="cta" type="button" data-open-sheet data-closed-hide>Pre-order</button>
+  <!-- HERO · on load the words rise and the photograph wipes up into its frame;
+       on scroll the photograph pushes in, slowly. -->
+  <section class="hero" data-sc-act="flow" data-hero>
+    <div class="hero__grid">
+      <div class="hero__text">
+        <h1 class="hero__title" data-rise>Christmas cakes, <em>made to order</em></h1>
+        <p class="hero__lede" data-rise>Six cakes from the Walnut kitchen for your Christmas table. Pre-order by 23 December, collect 23 to 26 December.</p>
+        <div class="hero__actions" data-rise>
+          <button class="btn btn--primary" type="button" data-open-sheet data-closed-hide>Pre-order a cake</button>
+          <a class="link" href="#cakes">See the six <span aria-hidden="true">→</span></a>
+        </div>
         <p class="hero__closed" data-closed-show hidden></p>
+        <ul class="hero__facts" data-rise>
+          <li>From <strong>RM 118</strong></li>
+          <li>Message on the board, <strong>free</strong></li>
+          <li>Pay when you collect</li>
+        </ul>
       </div>
+      <figure class="hero__photo" data-hero-photo>
+        <img src="assets/xmas/photo-ribbon-1200.webp" srcset="assets/xmas/photo-ribbon-700.webp 700w, assets/xmas/photo-ribbon-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" width="1200" height="1313" alt="The Ribbon Vanilla cake on a wooden table with lanterns and pine">
+      </figure>
     </div>
   </section>
 
-  <!-- 2 · DELIGHT (PEAK). The camera slides down the table past all six. The
-       first ~10% is authored silence: dark table, lights coming up. -->
-  <section class="table" id="cakes" data-sc-act="pan" data-sc-span="3.6" data-sc-drift="#0B1814" data-table aria-labelledby="table-title">
-    <div data-sc-stage class="table__stage">
-      <div class="table__far" data-plane="tfar"><img src="assets/xmas/bokeh.webp" width="1600" height="282" alt=""></div>
-      <div class="lights lights--table" data-plane="tlights" aria-hidden="true"></div>
-      <div class="table__top" aria-hidden="true"></div>
-      <div class="table__rail" data-sc-pan="0.03" data-rail>
-        <div class="table__lead">
-          <h2 id="table-title" class="table__title">Six for the table.</h2>
-          <p class="table__sub">Each one made to order for you, between 23 and 26 December.</p>
-        </div>
-        <!-- the six cakes are added here by js/christmas.js from js/season.js -->
-        <div class="table__end">
-          <p class="table__endline">Pick yours before the 23rd.</p>
-          <button class="cta" type="button" data-open-sheet data-closed-hide>Pre-order</button>
-        </div>
+  <!-- THE SIX · pinned, the peak. Each photograph wipes up over the one before;
+       its name and price wipe in beside it. Tap a name to go straight to it. -->
+  <section class="six" id="cakes" data-sc-act="pin" data-sc-span="4.4" data-six aria-labelledby="six-title">
+    <div data-sc-stage class="six__stage" data-sc-verify-state="0">
+      <div class="six__text">
+        <h2 id="six-title" class="six__title">The Christmas six</h2>
+        <div class="six__cards" data-six-cards></div>
+        <ol class="six__index" data-six-index aria-label="Go to a cake"></ol>
       </div>
-      <div class="table__near" data-plane="tnear" aria-hidden="true">
-        <img src="assets/xmas/foliage.webp" width="376" height="425" alt="" style="--x: 28%">
-        <img src="assets/xmas/foliage.webp" width="376" height="425" alt="" style="--x: 71%" class="flip">
-      </div>
+      <div class="six__frame" data-six-frame></div>
     </div>
   </section>
 
-  <!-- 3 · INTIMACY. A message pipes itself onto the plaque. -->
-  <section class="sc-section plaque" data-sc-act="flow" data-sc-drift="#11241E" data-plaque-act>
-    <div class="sc-wrap plaque__grid">
-      <figure class="plaque__fig" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
-        <div class="cakeplaque" data-demo-cake style="--px: 50%; --py: 91%; --pw: 46%; --pr: -2deg">
-          <img src="assets/xmas/reindeer-900.webp" width="900" height="1029" alt="A round white Christmas cake with meringue kisses, a praline skirt and a gold reindeer topper">
-          <span class="plaque" aria-hidden="true"><span class="plaque__text" data-demo-text></span></span>
+  <!-- YOUR MESSAGE · type, and it is piped on. -->
+  <section class="message" id="message" data-sc-act="flow" aria-labelledby="message-title">
+    <div class="wrap message__grid">
+      <figure class="message__fig" data-sc-reveal="up" data-sc-reveal-at="0.08 0.4">
+        <div class="cakeplaque" data-try-cake>
+          <img src="assets/xmas/reindeer-900.webp" width="900" height="1029" alt="" data-try-img>
+          <span class="plaque" aria-hidden="true"><span class="plaque__text" data-try-text></span></span>
         </div>
       </figure>
-      <div class="plaque__copy sc-stack" data-sc-in data-sc-stagger="70">
-        <h2 class="sc-display sc-display--lg">Your words, <em>piped on.</em></h2>
-        <p class="sc-body">Add a message to any cake when you pre-order, up to 24 letters. We pipe it in white chocolate on a dark chocolate plaque and set it on the cake board.</p>
-        <p class="sc-body plaque__try">You'll see it on your cake as you type.</p>
+      <div class="message__copy">
+        <h2 id="message-title" class="h2">Your words, <em>piped on</em></h2>
+        <p class="lede">Every cake can carry a message on a dark chocolate plaque, piped in white chocolate. Up to 24 letters, free. Try it here.</p>
+        <div class="try">
+          <label class="try__label" for="try-input">Your message</label>
+          <div class="try__row">
+            <input class="field__input try__input" id="try-input" maxlength="24" placeholder="Merry Christmas, Mak" autocomplete="off" data-try-input>
+            <span class="try__count" data-try-count>0/24</span>
+          </div>
+          <p class="try__label" id="try-cakes-label">On which cake</p>
+          <div class="try__cakes" role="radiogroup" aria-labelledby="try-cakes-label" data-try-cakes></div>
+          <button class="btn btn--primary" type="button" data-try-add data-closed-hide>Add this cake with my message</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4 · RESOLVE. Last element on the page; holds. -->
-  <section class="close" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#0F201B">
-    <div data-sc-stage class="close__stage" data-sc-spotlight>
-      <div class="lights lights--close" aria-hidden="true"></div>
+  <!-- COLLECTING · the practical part, beside one photograph that wipes open. -->
+  <section class="collect" id="collect" data-sc-act="flow" aria-labelledby="collect-title">
+    <div class="wrap collect__grid">
+      <div class="collect__text">
+        <h2 id="collect-title" class="h2">Collecting your cake</h2>
+        <dl class="rows">
+          <div><dt>Order by</dt><dd>23 December, 11:59pm</dd></div>
+          <div><dt>Collect on</dt><dd>23, 24, 25 or 26 December</dd></div>
+          <div><dt>Times</dt><dd>10am to 6pm, in two-hour slots</dd></div>
+          <div><dt>Notice</dt><dd>Order at least a day before you collect</dd></div>
+          <div><dt>Paying</dt><dd>At the counter when you collect</dd></div>
+          <div><dt>From 24 December</dt><dd>Ready-made Christmas cakes at our outlets, while stock lasts</dd></div>
+        </dl>
+      </div>
+      <figure class="collect__photo" data-sc-reveal="left" data-sc-reveal-at="0.1 0.45">
+        <img src="assets/xmas/photo-tiramisu-1200.webp" srcset="assets/xmas/photo-tiramisu-700.webp 700w, assets/xmas/photo-tiramisu-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 42vw" width="1200" height="1200" alt="The Christmas Tiramisu dusted with cocoa, with Santa and a candy cane on top" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- CLOSE · pinned, the walnut band. Last act, holds. -->
+  <section class="close" data-sc-act="pin" data-sc-span="1.2">
+    <div data-sc-stage class="close__stage">
       <div class="close__inner">
-        <h2 class="close__title" data-sc-cue="0 1 0 0">Pre-order by <em>23 December.</em></h2>
-        <p class="close__line" data-sc-cue="0 1 0 0">Collect 23 to 26 December, 10am to 6pm. Pay when you collect.</p>
-        <button class="cta cta--big" type="button" data-open-sheet data-closed-hide data-sc-magnet="0.26" data-sc-cue="0 1 0 0" data-sc-rise="0">Pre-order</button>
-        <p class="close__walkin" data-sc-cue="0 1 0 0">From 24 December, ready-made Christmas cakes are at our outlets while stock lasts.</p>
+        <img class="close__logo" src="assets/brand/logo-white.webp" width="720" height="583" alt="Walnut Bakery: Just one... not enough!" data-sc-cue="0 1 0 0" loading="lazy">
+        <h2 class="close__title" data-sc-cue="0 1 0 0">Pre-order by <em>23 December</em></h2>
+        <p class="close__count" data-sc-cue="0 1 0 0" data-countdown>Pre-orders close on 23 December</p>
+        <button class="btn btn--light btn--big" type="button" data-open-sheet data-closed-hide data-sc-magnet="0.22" data-sc-cue="0 1 0 0" data-sc-rise="0">Pre-order a cake</button>
       </div>
       <footer class="foot">
-        <p><strong>Lima Pagi is a sample bakery.</strong> Cake names, sizes and prices are sample values and nothing is charged online.</p>
+        <p class="foot__name">Walnut Bakery</p>
+        <p>Cake names, sizes and prices are sample values until confirmed. Nothing is charged online.</p>
         <p><a href="credits.html">Credits</a> · <a href="orders.html">Staff order list</a></p>
       </footer>
     </div>
@@ -111,16 +148,29 @@
 
 </main>
 
-<!-- The order sheet. Opened by every "Pre-order" button. -->
+<!-- One cake, up close. -->
+<dialog class="detail" aria-labelledby="detail-title" data-detail>
+  <button class="x" type="button" data-close-detail aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <figure class="detail__photo"><img alt="" data-detail-img></figure>
+  <div class="detail__body">
+    <h2 id="detail-title" class="h2" data-detail-name></h2>
+    <p class="detail__meta" data-detail-meta></p>
+    <p class="lede" data-detail-what></p>
+    <div class="detail__actions">
+      <button class="btn btn--primary" type="button" data-detail-add data-closed-hide>Add to pre-order</button>
+      <button class="link" type="button" data-detail-message>Add a message <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- The order sheet. -->
 <dialog class="sheet" id="order" aria-labelledby="sheet-title" data-sheet>
   <div class="sheet__head">
     <h2 id="sheet-title" class="sheet__title">Your Christmas pre-order</h2>
-    <button class="sheet__x" type="button" data-close-sheet aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="x" type="button" data-close-sheet aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 
-  <div class="sheet__closed" data-closed-show hidden>
-    <p class="sheet__closedline"></p>
-  </div>
+  <div class="sheet__closed" data-closed-show hidden><p class="sheet__closedline"></p></div>
 
   <div class="sheet__body" data-closed-hide>
     <ul class="pick" data-pick aria-label="Christmas cakes"></ul>
@@ -169,21 +219,26 @@
         </div>
         <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
-        <button class="cta cta--wide" type="submit" data-submit>Place pre-order</button>
+        <button class="btn btn--primary btn--wide" type="submit" data-submit>Place pre-order</button>
         <p class="field__error" data-error="form" role="alert"></p>
         <p class="docket__small">Pay at the counter when you collect. We'll WhatsApp you when it's ready.</p>
       </form>
 
       <div class="done" data-done hidden tabindex="-1">
         <p class="stamp" aria-hidden="true">Ordered</p>
-        <h3 class="sheet__title">Pre-order <span data-done-code>LP-0000</span> is in.</h3>
+        <h3 class="sheet__title">Pre-order <span data-done-code>WB-0000</span> is in.</h3>
         <p class="done__line" data-done-when></p>
         <p class="docket__small" data-done-mode></p>
-        <button class="cta cta--ghost" type="button" data-close-sheet>Done</button>
+        <button class="btn btn--ghost" type="button" data-close-sheet>Done</button>
       </div>
     </div>
   </div>
 </dialog>
+
+<!-- Phones: the one action, in reach once the hero's button has scrolled away. -->
+<nav class="actionbar" aria-label="Pre-order" data-actionbar>
+  <button class="btn btn--primary btn--wide" type="button" data-open-sheet>Pre-order a cake<span class="bar__num" data-bar-count2></span></button>
+</nav>
 
 <script src="scrollcraft.js"></script>
 <script type="module" src="js/christmas.js"></script>

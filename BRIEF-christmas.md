@@ -89,3 +89,26 @@ means premium.
 | Signature | pickup oven clock | message piped on a plaque | yes |
 
 Five of six differ. Passes.
+
+
+## Update, 4 December 2026: Walnut Bakery, minimal and warm
+
+The owner named the bakery (**Walnut Bakery**, logo supplied, slogan "Just One... Not
+Enough!"), pointed at preciousbake.com.my as a reference for feel (not copied), and asked
+for "a more minimalist, brown tones, warm and homey feel ... interactive with scroll and
+wipe movements", using tasteskill.
+
+- **Look (tasteskill, place/bakery):** oat ground `#F4EDE4`, walnut ink `#3A2620`, the
+  logo's brown `#845A50` as the one accent (checked with `start.mjs brand`), Fraunces light
+  with Figtree (the pairing tasteskill deals a bakery), flat grounds, square photographs,
+  hairlines, one button style, the hover layer (buttons step and press, links draw their
+  underline, photographs zoom 1.03). The owner's full photographs now lead; cut-outs are
+  kept for the plaque.
+- **Movement:** the hero photograph wipes up on load and pushes in on scroll; **the six**
+  (pinned, the peak) wipe up one over another with their name and price wiping across
+  beside them, an index that fills as you go and jumps on tap; the message try-out pipes a
+  sample as you scroll until you type; the collecting photograph wipes open; the close is a
+  walnut band with the white logo and a live countdown.
+- **Interactive:** tap a cake for a close-up; type your own message on any cake and add it
+  straight to the order; the order sheet as before.
+- Prices and sizes are still sample values (said in the footer) until the bakery confirms.

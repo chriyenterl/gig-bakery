@@ -2,13 +2,14 @@
 // file: the cakes, prices, pickup days, time slots and the order deadline.
 // The website, the staff order list and the server all read it.
 //
-// Lima Pagi is a SAMPLE bakery: names, sizes and prices are sample values.
+// Cake names, sizes and prices are SAMPLE values until the bakery confirms them.
 // To change a price, edit it here (price is in sen: RM 1.00 = 100).
 
 export const SEASON = {
   id: 'christmas-2026',
   name: 'Christmas',
-  bakery: 'Lima Pagi',
+  bakery: 'Walnut Bakery',
+  codePrefix: 'WB',                            // order numbers look like WB-4821
   timezoneOffsetMinutes: 8 * 60,              // Malaysia, UTC+8
 
   orderUntil: '2026-12-23T23:59:59+08:00',    // pre-orders close at the end of 23 Dec
