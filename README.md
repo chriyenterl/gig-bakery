@@ -14,9 +14,9 @@ counter; nothing is charged online.
 
 ## Two ways it runs
 
-- **Demo mode** (now): `config.js` has an empty `apiUrl`. Orders are saved in the visitor's
+- **Demo mode**: `config.js` has an empty `apiUrl`. Orders are saved in the visitor's
   own browser, so the order page and the staff list can be tried on one computer.
-- **Online**: a free Cloudflare Worker (`server/worker.js`) with a D1 database stores the
+- **Online** (now, at https://chriyenterl.github.io/gig-bakery/): a free Cloudflare Worker (`server/worker.js`) with a D1 database stores the
   orders. Put its address in `config.js` and add the site's address to `ALLOWED_ORIGINS`
   in `server/wrangler.toml`. The staff passcode is a Cloudflare secret
   (`wrangler secret put STAFF_PASSCODE`), never a file.
