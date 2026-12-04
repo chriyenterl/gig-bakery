@@ -112,3 +112,21 @@ wipe movements", using tasteskill.
 - **Interactive:** tap a cake for a close-up; type your own message on any cake and add it
   straight to the order; the order sheet as before.
 - Prices and sizes are still sample values (said in the footer) until the bakery confirms.
+
+## Update, 4 December 2026 (later): more movement
+
+The owner asked to "make it more interesting and cool with the movements".
+- **Hero** is now pinned: the headline rises word by word on load; the photograph wipes
+  up into its frame, then opens out from its frame to the whole screen as you scroll while
+  the words step aside.
+- **The six** wipe in five different shapes (up, from the side, a circle, a diagonal,
+  down) while the cake underneath eases back and dims; the old name lifts away and the
+  new one wipes in.
+- **A ribbon of the six names** (with their cut-outs) slides with the scroll, two rows in
+  opposite directions, leaning with the scroll's speed and drifting slowly on its own.
+- **The close** opens as a walnut circle from the middle of the screen; the words come up
+  once it has filled; the days to the deadline count up; a little snow falls.
+- **Small touches:** the plaque gives a small bump as each letter is typed; the
+  collecting rows come in one after another.
+- Reduced motion: no opening, no ribbon movement, no snow, no circle; everything static
+  and readable.

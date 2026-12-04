@@ -106,24 +106,29 @@ em { font-style: italic; }
 .bar__num:not(:empty) { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: inline-grid; place-items: center; background: var(--accent-ink); color: var(--accent); font: 600 12px/1 var(--text); font-variant-numeric: tabular-nums; }
 
 /* ================================================================ HERO == */
-.hero { padding: clamp(28px, 4vw, 56px) var(--gutter) clamp(40px, 6vw, 88px); }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 112px); align-items: center; max-width: 1440px; margin-inline: auto; min-height: calc(100svh - var(--bar-h) - 36px - clamp(68px, 10vw, 144px)); }
-.hero__text { display: grid; gap: 26px; justify-items: start; }
-.hero__title { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 70; font-size: clamp(46px, 5.6vw, 96px); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+/* Pinned under the bar. The photograph is a full-stage layer whose clip and
+   transform js/christmas.js drive: it starts fitted to the right-hand slot and
+   opens out to the whole screen as you scroll. */
+.hero__stage { top: var(--bar-h) !important; height: calc(100svh - var(--bar-h)) !important; background: var(--bg); }
+.hero__grid { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 112px); align-items: center; padding: clamp(24px, 4vh, 48px) var(--gutter); box-sizing: border-box; max-width: 1680px; margin-inline: auto; pointer-events: none; }
+.hero__text { display: grid; gap: 26px; justify-items: start; pointer-events: auto; will-change: transform, opacity; }
+.hero__slot { height: 100%; max-height: calc(100svh - var(--bar-h) - 80px); aspect-ratio: 4 / 4.4; justify-self: end; }
+.hero__title { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 70; font-size: clamp(46px, 5.6vw, 96px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
 .hero__title em { color: var(--accent); font-weight: 300; }
 .hero__lede { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.6; color: var(--muted); max-width: 36ch; }
 .hero__actions { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .hero__facts { display: flex; flex-wrap: wrap; gap: 6px 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); width: 100%; }
 .hero__facts strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hero__closed { font-size: 17px; line-height: 1.5; color: var(--accent); max-width: 36ch; }
-.hero__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 4.4; max-height: calc(100svh - var(--bar-h) - 120px); width: 100%; justify-self: end; }
-.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform-origin: 50% 65%; will-change: transform; }
+.hero__photo { position: absolute; inset: 0; z-index: 1; overflow: hidden; clip-path: inset(0 0 0 100%); }
+.hero__photo img { position: absolute; max-width: none; transform-origin: 50% 50%; will-change: transform; }
 
-/* On load: words rise in, the photograph wipes up into its frame. Once. */
+/* Word masks: each word rises from behind its own edge on load. */
+.split-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.split-w > span { display: inline-block; transform: translateY(105%); }
+.entered .split-w > span { transform: none; transition: transform 900ms var(--ease); transition-delay: calc(var(--i) * 70ms + 120ms); }
 .enter [data-rise] { opacity: 0; transform: translateY(18px); }
-.enter.entered [data-rise] { opacity: 1; transform: none; transition: opacity 800ms var(--ease), transform 800ms var(--ease); }
-.enter .hero__photo { clip-path: inset(100% 0 0 0); }
-.enter.entered .hero__photo { clip-path: inset(0 0 0 0); transition: clip-path 1300ms var(--wipe); }
+.enter.entered [data-rise] { opacity: 1; transform: none; transition: opacity 800ms var(--ease) 500ms, transform 800ms var(--ease) 500ms; }
 
 /* ============================================================ THE SIX == */
 .six__stage {
@@ -152,10 +157,18 @@ em { font-style: italic; }
 .six__index button[aria-current="true"] { color: var(--ink); font-weight: 500; }
 @media (hover: hover) and (pointer: fine) { .six__index button:hover { color: var(--ink); } }
 .six__frame { order: 1; position: relative; height: 100%; max-height: calc(100svh - var(--bar-h) - 64px); aspect-ratio: 4 / 4.4; justify-self: start; overflow: hidden; background: var(--surface); }
-.six__photo { position: absolute; inset: 0; clip-path: inset(calc(var(--w, 0) * -1% + 100%) 0 0 0); }
-.six__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform: scale(calc(1.12 - 0.12 * var(--w, 0) / 100)); transform-origin: 50% 70%; }
-.six__photo:first-child { --w: 100; }
+.six__photo { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); }
+.six__photo:first-child { clip-path: none; }
+.six__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform-origin: 50% 65%; will-change: transform; }
+.scard__name { will-change: transform; }
 .six__open { position: absolute; inset: 0; background: none; border: 0; padding: 0; cursor: zoom-in; }
+
+/* ============================================================= TICKER == */
+.ticker { position: relative; z-index: 1; overflow: hidden; padding: clamp(28px, 5vw, 64px) 0; background: var(--bg); border-block: 1px solid var(--line); }
+.ticker__row { display: flex; align-items: center; gap: 0.5em; width: max-content; white-space: nowrap; will-change: transform;
+  font: 300 clamp(44px, 7.5vw, 128px)/1.05 var(--display); font-variation-settings: "opsz" 144, "SOFT" 80; letter-spacing: -0.03em; color: var(--ink); }
+.ticker__row--b { font-style: italic; color: var(--accent); margin-top: 0.06em; }
+.ticker__row img { height: 0.9em; width: auto; flex: none; filter: drop-shadow(0 8px 8px rgb(58 38 32 / 0.25)); }
 
 /* ====================================================== YOUR MESSAGE == */
 .message { padding-block: clamp(80px, 11vw, 160px); background: var(--surface); }
@@ -202,6 +215,7 @@ em { font-style: italic; }
 /* =============================================================== CLOSE == */
 .close__stage { top: var(--bar-h) !important; height: calc(100svh - var(--bar-h)) !important; background: var(--band); color: var(--accent-ink); display: grid; place-items: center; }
 .close__stage > * { position: absolute; }
+.snow { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .close__inner { position: relative !important; display: grid; justify-items: center; gap: 26px; text-align: center; padding-inline: var(--gutter); }
 .close__logo { width: clamp(170px, 17vw, 250px); height: auto; margin-bottom: 6px; }
 .close__count { font: 400 16px/1.4 var(--text); letter-spacing: 0.02em; color: #EFE4D8; }
@@ -307,9 +321,11 @@ textarea.field__input { resize: vertical; min-height: 66px; }
   .bar__order { display: none; }
 
   .hero { padding: 16px var(--gutter) 48px; }
-  .hero__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 24px; }
-  .hero__photo { order: -1; aspect-ratio: 4 / 3.4; max-height: none; }
-  .hero__title { font-size: clamp(38px, 11vw, 54px); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40% 1fr; gap: 18px; align-items: start; padding: 12px var(--gutter) 20px; }
+  .hero__slot { order: -1; height: 100%; width: 100%; max-height: none; aspect-ratio: auto; }
+  .hero__text { gap: 16px; }
+  .hero__facts { display: none; }
+  .hero__title { font-size: clamp(36px, 10.5vw, 52px); }
   .hero__lede { font-size: 17px; }
   .hero__actions .btn { width: 100%; }
 
@@ -360,8 +376,10 @@ textarea.field__input { resize: vertical; min-height: 66px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enter [data-rise], .enter .hero__photo { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .enter [data-rise] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .split-w > span { transform: none !important; transition: none !important; }
   dialog[open], .stamp { animation: none; }
-  .hero__photo img, .six__photo img { transform: none !important; }
+  .six__photo img { transform: none !important; }
+  .snow { display: none; }
   .collect__photo img { transition: none; }
 }

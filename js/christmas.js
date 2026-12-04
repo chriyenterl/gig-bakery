@@ -78,6 +78,39 @@ if (!open) {
   $('[data-countdown]').innerHTML = close;
 })();
 
+// The hero headline, split into words that rise from behind their own edge.
+(function splitWords() {
+  const h = $('[data-split]');
+  let i = 0;
+  const walk = (node) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        for (const part of n.textContent.split(/(\s+)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { frag.append(document.createTextNode(part)); continue; }
+          const w = document.createElement('span');
+          w.className = 'split-w';
+          const inner = document.createElement('span');
+          inner.textContent = part;
+          inner.style.setProperty('--i', i++);
+          w.append(inner);
+          frag.append(w);
+        }
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    }
+  };
+  walk(h);
+})();
+
+// The ribbon of names, three copies long so it can loop without a seam.
+(function ticker() {
+  const unit = (list) => list.map((m) => `<span>${esc(m.name)}</span><img src="${cut(m, 440)}" width="440" height="${hAt(m, 440)}" alt="" loading="lazy" decoding="async">`).join('');
+  $('[data-row="1"]').innerHTML = unit(MENU).repeat(3);
+  $('[data-row="-1"]').innerHTML = unit(MENU.slice().reverse()).repeat(3);
+})();
+
 window.ScrollCraft.mount(document.body);
 
 // The hero enters once.
@@ -86,32 +119,92 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.
 // --------------------------------------------------------- the scenes ---
 
 const hero = $('[data-hero]');
-const heroImg = $('[data-hero-photo] img');
+const heroStage = $('.hero__stage', hero);
+const heroFig = $('[data-hero-photo]', hero);
+const heroImg = $('img', heroFig);
+const heroSlot = $('[data-hero-slot]', hero);
+const heroText = $('[data-hero-text]', hero);
 const six = $('[data-six]');
 const sixStage = $('.six__stage', six);
 const photos = $$('[data-photo]', six);
+const photoImgs = photos.map((f) => $('img', f));
 const cards = $$('[data-card]', six);
+const cardNames = cards.map((c) => $('.scard__name', c));
 const gotos = $$('[data-goto]', six);
 const messageAct = $('#message');
+const ticker = $('[data-ticker]');
+const rows = $$('[data-row]', ticker);
+const closeAct = $('.close');
+const closeStage = $('[data-close-stage]');
+const closeInner = $('[data-close-inner]');
 const readP = (el) => parseFloat(el.style.getPropertyValue('--sc-p')) || 0;
 const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > -innerHeight * 0.3 && r.top < innerHeight * 1.3; };
+const lerp = (a, b, t) => a + (b - a) * t;
 
-// Six photographs, five wipes. Each wipe takes the second half of its slot, so
-// every cake holds still for a while before the next one wipes up over it.
+// HERO. The photograph is one full-stage layer. It starts clipped and scaled to
+// the right-hand slot, wipes up into it on load, then opens out to the whole
+// screen as you scroll while the words step aside.
+let HB = null;
+function heroMeasure() {
+  const st = heroStage.getBoundingClientRect(), sl = heroSlot.getBoundingClientRect();
+  const W = st.width, H = st.height, ar = 1313 / 1200;
+  const iw = Math.max(W, H / ar), ih = iw * ar;
+  Object.assign(heroImg.style, { width: iw + 'px', height: ih + 'px', left: (W - iw) / 2 + 'px', top: (H - ih) / 2 + 'px' });
+  const slot = { x: sl.left - st.left, y: sl.top - st.top, w: sl.width, h: sl.height };
+  HB = { W, H, slot, s0: Math.max(slot.w / iw, slot.h / ih) * 1.03 };
+}
+const enterStart = performance.now();
+let enterT = reduce ? 1 : 0;
+function heroFrame(p) {
+  if (!HB) heroMeasure();
+  const { W, H, slot, s0 } = HB;
+  const k = reduce ? 0 : ease(clamp((p - 0.08) / 0.62));
+  const e = ease(enterT);
+  const top = lerp(slot.y, 0, k) + (1 - e) * slot.h * (1 - k);
+  const right = lerp(W - slot.x - slot.w, 0, k), bottom = lerp(H - slot.y - slot.h, 0, k), left = lerp(slot.x, 0, k);
+  heroFig.style.clipPath = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
+  const s = lerp(s0, 1, k) * (1 + 0.05 * clamp((p - 0.7) / 0.3)) * (1 + 0.06 * (1 - e));
+  const cx = lerp(slot.x + slot.w / 2, W / 2, k), cy = lerp(slot.y + slot.h / 2, H / 2, k);
+  heroImg.style.transform = `translate(${(cx - W / 2).toFixed(1)}px, ${(cy - H / 2).toFixed(1)}px) scale(${s.toFixed(4)})`;
+  const fade = clamp(k * 1.7);
+  heroText.style.transform = `translateX(${(-k * 9).toFixed(2)}vw)`;
+  heroText.style.opacity = (1 - fade).toFixed(3);
+  heroText.toggleAttribute('inert', fade > 0.6);
+  heroStage.setAttribute('data-sc-verify-state', String(Math.round(k * 24)));
+}
+addEventListener('resize', () => { HB = null; hp = -1; });
+
+// THE SIX. Six photographs, five wipes, each a different shape, while the one
+// underneath eases back. Each cake holds still for a while before the next.
 const N = MENU.length, START = 0.05, END = 0.95, SEG = (END - START) / (N - 1);
 const wipeFrom = (i) => START + (i - 1) * SEG + SEG * 0.45;
 const wipeTo = (i) => wipeFrom(i) + SEG * 0.55;
 const holdAt = (i) => (i === 0 ? START / 2 + wipeFrom(1) / 2 - 0.12 : clamp((wipeTo(i) + (i < N - 1 ? wipeFrom(i + 1) : 1)) / 2));
+const SHAPES = ['up', 'left', 'iris', 'diag', 'down'];
+function clipFor(shape, w) {
+  const inv = ((1 - w) * 100).toFixed(2);
+  if (shape === 'left') return `inset(0 0 0 ${inv}%)`;
+  if (shape === 'down') return `inset(0 0 ${inv}% 0)`;
+  if (shape === 'iris') return `circle(${(w * 76).toFixed(2)}% at 50% 56%)`;
+  if (shape === 'diag') { const x = w * 160; return `polygon(0 0, ${x.toFixed(2)}% 0, ${(x - 60).toFixed(2)}% 100%, 0 100%)`; }
+  return `inset(${inv}% 0 0 0)`;
+}
 let active = -1;
-
 function sixFrame(p) {
   const w = [1];
   for (let i = 1; i < N; i++) w[i] = reduce ? (p >= (wipeFrom(i) + wipeTo(i)) / 2 ? 1 : 0) : ease(clamp((p - wipeFrom(i)) / (wipeTo(i) - wipeFrom(i))));
   let now = 0;
   for (let i = 0; i < N; i++) {
-    photos[i].style.setProperty('--w', (w[i] * 100).toFixed(2));
-    const inAmt = w[i], outAmt = i < N - 1 ? w[i + 1] : 0;
-    cards[i].style.clipPath = `inset(0 ${((1 - inAmt) * 100).toFixed(2)}% 0 ${(outAmt * 100).toFixed(2)}%)`;
+    const next = i < N - 1 ? w[i + 1] : 0;
+    if (i > 0) photos[i].style.clipPath = w[i] >= 1 ? 'none' : clipFor(SHAPES[i - 1], w[i]);
+    if (!reduce) photoImgs[i].style.transform = `scale(${((i ? 1.12 - 0.12 * w[i] : 1) * (1 - 0.07 * next)).toFixed(4)})`;
+    photoImgs[i].style.filter = next > 0 && next < 1 ? `brightness(${(1 - 0.25 * next).toFixed(3)})` : '';
+    // Words: the old name lifts away in the first half of the wipe, the new one
+    // wipes in and settles in the second half, so the two never overlap.
+    const inAmt = i === 0 ? 1 : clamp((w[i] - 0.4) / 0.6), outAmt = clamp(next / 0.55);
+    cards[i].style.clipPath = `inset(0 ${((1 - inAmt) * 100).toFixed(2)}% 0 0)`;
+    cards[i].style.opacity = (1 - outAmt).toFixed(3);
+    if (!reduce) cardNames[i].style.transform = `translateY(${((1 - inAmt) * 36 - outAmt * 22).toFixed(1)}px)`;
     cards[i].toggleAttribute('inert', !(inAmt > 0.5 && outAmt < 0.5));
     if (w[i] >= 0.5) now = i;
   }
@@ -135,22 +228,109 @@ $('[data-six-index]').addEventListener('click', (e) => { const b = e.target.clos
 // Keyboard: a focused button in a card that is wiped away is brought on screen.
 $('[data-six-cards]').addEventListener('focusin', (e) => { const c = e.target.closest('[data-card]'); if (c && +c.dataset.card !== active) goTo(+c.dataset.card, false); });
 
+// THE RIBBON. Slides with the scroll (the rows run opposite ways) and leans
+// with the scroll's speed; drifts slowly on its own while you read.
+let lastY = scrollY, vel = 0, skew = 0, drift = 0, unitW = [];
+const measureRows = () => { unitW = rows.map((r) => r.scrollWidth / 3); };
+addEventListener('resize', measureRows);
+document.fonts && document.fonts.ready.then(measureRows);
+function tickerFrame(dt) {
+  if (!unitW.length || !unitW[0]) measureRows();
+  const dy = scrollY - lastY;
+  lastY = scrollY;
+  vel += (dy - vel) * 0.12;
+  skew += (clamp(vel * 0.35, -9, 9) - skew) * 0.14;
+  drift += dt * 0.03;
+  rows.forEach((r, i) => {
+    const dir = +r.dataset.row, u = unitW[i] || 1;
+    const x = (((scrollY * 0.5 + drift) * dir) % u + u) % u;
+    r.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0) skewX(${(-skew * dir).toFixed(2)}deg)`;
+  });
+}
+
+// THE CLOSE. The walnut band opens as a circle; once open, the days count up
+// and a little snow falls.
+let counted = false;
+function closeFrame() {
+  const r = closeAct.getBoundingClientRect();
+  const k = clamp(1 - r.top / innerHeight);
+  // Grow from the middle of the part of the band already on screen.
+  const W = closeStage.clientWidth, H = closeStage.clientHeight;
+  const cy = clamp((innerHeight - Math.max(0, r.top)) * 0.55, 0, H * 0.55);
+  closeStage.style.clipPath = reduce || k >= 1 ? 'none' : `circle(${(ease(k) * Math.hypot(W, H) * 1.05).toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
+  // The words come up once the circle has all but filled the screen.
+  const show = reduce ? 1 : clamp((k - 0.72) / 0.28);
+  closeInner.style.opacity = show.toFixed(3);
+  closeInner.style.transform = `translateY(${((1 - show) * 24).toFixed(1)}px)`;
+  closeInner.toggleAttribute('inert', show < 0.5);
+  if (!counted && k > 0.75) { counted = true; countUp(); }
+}
+function countUp() {
+  const strong = $('[data-countdown] strong');
+  const m = strong && /^(\d+) days$/.exec(strong.textContent);
+  if (!m || reduce) return;
+  const to = +m[1], t0 = performance.now();
+  const tick = (now) => {
+    const t = clamp((now - t0) / 1100);
+    strong.textContent = `${Math.round(ease(t) * to)} days`;
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+const snowCanvas = $('[data-snow]');
+const snowCtx = snowCanvas.getContext('2d');
+let flakes = [];
+function sizeSnow() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  snowCanvas.width = closeStage.clientWidth * dpr;
+  snowCanvas.height = closeStage.clientHeight * dpr;
+  snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(Math.min(70, closeStage.clientWidth / 18));
+  flakes = Array.from({ length: n }, () => ({
+    x: Math.random() * closeStage.clientWidth, y: Math.random() * closeStage.clientHeight,
+    r: 0.8 + Math.random() * 2.2, vy: 0.25 + Math.random() * 0.6, ph: Math.random() * 6.28, a: 0.25 + Math.random() * 0.45,
+  }));
+}
+function snowFrame(dt) {
+  if (!flakes.length) sizeSnow();
+  const W = closeStage.clientWidth, H = closeStage.clientHeight;
+  snowCtx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    f.y += f.vy * dt * 0.06;
+    f.ph += dt * 0.0012;
+    f.x += Math.sin(f.ph) * 0.25;
+    if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+    snowCtx.beginPath();
+    snowCtx.arc(f.x, f.y, f.r, 0, 6.2832);
+    snowCtx.fillStyle = `rgba(250, 242, 230, ${f.a})`;
+    snowCtx.fill();
+  }
+}
+addEventListener('resize', () => { flakes = []; });
+
 // The message demo pipes itself on as the section scrolls by, until you type.
 const DEMO = 'Merry Christmas, Mak';
 let typed = false;
 function messageFrame(p) {
   if (typed) return;
   const n = reduce ? DEMO.length : Math.round(clamp((p - 0.25) / 0.3) * DEMO.length);
-  setTryText(DEMO.slice(0, n), true);
+  setTryText(DEMO.slice(0, n));
 }
 
-let hp = -1, sp = -1, mp = -1;
-function frame() {
-  if (inView(hero)) { const p = readP(hero); if (p !== hp) { hp = p; if (!reduce) heroImg.style.transform = `scale(${(1 + 0.09 * clamp((p - 0.45) / 0.55)).toFixed(4)})`; } }
+let hp = -1, sp = -1, mp = -1, lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(64, now - lastT);
+  lastT = now;
+  if (enterT < 1) enterT = clamp((now - enterStart - 150) / 1300);
+  if (inView(hero)) { const p = readP(hero); if (p !== hp || enterT < 1) { hp = p; heroFrame(p); } }
   if (inView(six)) { const p = readP(six); if (p !== sp) { sp = p; sixFrame(p); } }
   if (inView(messageAct)) { const p = readP(messageAct); if (p !== mp) { mp = p; messageFrame(p); } }
+  if (!reduce && inView(ticker)) tickerFrame(dt); else lastY = scrollY;
+  if (inView(closeAct)) { closeFrame(); if (!reduce) snowFrame(dt); }
   requestAnimationFrame(frame);
 }
+heroFrame(0);
 sixFrame(0);
 requestAnimationFrame(frame);
 
@@ -173,7 +353,11 @@ function setTryText(text) {
   $('[data-try-count]').textContent = `${tryInput.value.length}/${SEASON.messageMax}`;
 }
 setTryCake(tryId);
-tryInput.addEventListener('input', () => { typed = true; setTryText(tryInput.value || ''); });
+tryInput.addEventListener('input', () => {
+  typed = true;
+  setTryText(tryInput.value || '');
+  if (!reduce) $('[data-try-cake] .plaque').animate([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+});
 $('[data-try-cakes]').addEventListener('click', (e) => { const b = e.target.closest('[data-try]'); if (b) setTryCake(b.dataset.try); });
 $('[data-try-cakes]').addEventListener('keydown', (e) => {
   if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;

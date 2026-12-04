@@ -46,27 +46,31 @@
 
 <main id="top">
 
-  <!-- HERO · on load the words rise and the photograph wipes up into its frame;
-       on scroll the photograph pushes in, slowly. -->
-  <section class="hero" data-sc-act="flow" data-hero>
-    <div class="hero__grid">
-      <div class="hero__text">
-        <h1 class="hero__title" data-rise>Christmas cakes, <em>made to order</em></h1>
-        <p class="hero__lede" data-rise>Six cakes from the Walnut kitchen for your Christmas table. Pre-order by 23 December, collect 23 to 26 December.</p>
-        <div class="hero__actions" data-rise>
-          <button class="btn btn--primary" type="button" data-open-sheet data-closed-hide>Pre-order a cake</button>
-          <a class="link" href="#cakes">See the six <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="hero__closed" data-closed-show hidden></p>
-        <ul class="hero__facts" data-rise>
-          <li>From <strong>RM 118</strong></li>
-          <li>Message on the board, <strong>free</strong></li>
-          <li>Pay when you collect</li>
-        </ul>
-      </div>
+  <!-- HERO · pinned. On load the headline rises word by word and the photograph
+       wipes up into its frame; as you scroll, the frame opens out to the whole screen
+       and the words step aside (js/christmas.js, off this act's --sc-p). -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.9" data-hero>
+    <div data-sc-stage class="hero__stage" data-sc-verify-state="0">
       <figure class="hero__photo" data-hero-photo>
-        <img src="assets/xmas/photo-ribbon-1200.webp" srcset="assets/xmas/photo-ribbon-700.webp 700w, assets/xmas/photo-ribbon-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" width="1200" height="1313" alt="The Ribbon Vanilla cake on a wooden table with lanterns and pine">
+        <img src="assets/xmas/photo-ribbon-1200.webp" srcset="assets/xmas/photo-ribbon-700.webp 700w, assets/xmas/photo-ribbon-1200.webp 1200w" sizes="100vw" width="1200" height="1313" alt="The Ribbon Vanilla cake on a wooden table with lanterns and pine">
       </figure>
+      <div class="hero__grid">
+        <div class="hero__text" data-hero-text>
+          <h1 class="hero__title" data-split>Christmas cakes, <em>made to order</em></h1>
+          <p class="hero__lede" data-rise>Six cakes from the Walnut kitchen for your Christmas table. Pre-order by 23 December, collect 23 to 26 December.</p>
+          <div class="hero__actions" data-rise>
+            <button class="btn btn--primary" type="button" data-open-sheet data-closed-hide>Pre-order a cake</button>
+            <a class="link" href="#cakes">See the six <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero__closed" data-closed-show hidden></p>
+          <ul class="hero__facts" data-rise>
+            <li>From <strong>RM 118</strong></li>
+            <li>Message on the board, <strong>free</strong></li>
+            <li>Pay when you collect</li>
+          </ul>
+        </div>
+        <div class="hero__slot" data-hero-slot aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
@@ -82,6 +86,12 @@
       <div class="six__frame" data-six-frame></div>
     </div>
   </section>
+
+  <!-- A ribbon of the six names that slides with your scroll and leans with its speed. -->
+  <div class="ticker" data-ticker aria-hidden="true">
+    <div class="ticker__row" data-row="1"></div>
+    <div class="ticker__row ticker__row--b" data-row="-1"></div>
+  </div>
 
   <!-- YOUR MESSAGE · type, and it is piped on. -->
   <section class="message" id="message" data-sc-act="flow" aria-labelledby="message-title">
@@ -114,7 +124,7 @@
     <div class="wrap collect__grid">
       <div class="collect__text">
         <h2 id="collect-title" class="h2">Collecting your cake</h2>
-        <dl class="rows">
+        <dl class="rows" data-sc-in data-sc-stagger="70">
           <div><dt>Order by</dt><dd>23 December, 11:59pm</dd></div>
           <div><dt>Collect on</dt><dd>23, 24, 25 or 26 December</dd></div>
           <div><dt>Times</dt><dd>10am to 6pm, in two-hour slots</dd></div>
@@ -129,14 +139,15 @@
     </div>
   </section>
 
-  <!-- CLOSE · pinned, the walnut band. Last act, holds. -->
+  <!-- CLOSE · pinned, the walnut band opens as a circle; the days count up; snow. Last act, holds. -->
   <section class="close" data-sc-act="pin" data-sc-span="1.2">
-    <div data-sc-stage class="close__stage">
-      <div class="close__inner">
-        <img class="close__logo" src="assets/brand/logo-white.webp" width="720" height="583" alt="Walnut Bakery: Just one... not enough!" data-sc-cue="0 1 0 0" loading="lazy">
-        <h2 class="close__title" data-sc-cue="0 1 0 0">Pre-order by <em>23 December</em></h2>
-        <p class="close__count" data-sc-cue="0 1 0 0" data-countdown>Pre-orders close on 23 December</p>
-        <button class="btn btn--light btn--big" type="button" data-open-sheet data-closed-hide data-sc-magnet="0.22" data-sc-cue="0 1 0 0" data-sc-rise="0">Pre-order a cake</button>
+    <div data-sc-stage class="close__stage" data-close-stage>
+      <canvas class="snow" data-snow aria-hidden="true"></canvas>
+      <div class="close__inner" data-close-inner>
+        <img class="close__logo" src="assets/brand/logo-white.webp" width="720" height="583" alt="Walnut Bakery: Just one... not enough!" loading="lazy">
+        <h2 class="close__title">Pre-order by <em>23 December</em></h2>
+        <p class="close__count" data-countdown>Pre-orders close on 23 December</p>
+        <button class="btn btn--light btn--big" type="button" data-open-sheet data-closed-hide data-sc-magnet="0.22">Pre-order a cake</button>
       </div>
       <footer class="foot">
         <p class="foot__name">Walnut Bakery</p>
