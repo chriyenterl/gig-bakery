@@ -19,20 +19,19 @@
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="css/walnut.css">
 <link rel="preload" as="image" href="assets/brand/logo-white.webp">
+<link rel="preload" as="image" href="assets/xmas/glow-ribbon.webp">
 <script src="config.js"></script>
 <!-- Scripts on: the motion classes. Scripts off: everything shows, still. -->
 <script>document.documentElement.classList.add("enter", "m-enter");</script>
 </head>
 <body>
-<!-- Walnut Bakery, Christmas 2026: "the wreath and the deck" (main page since 4 Dec;
-     the earlier design is git tag walnut-v3).
-     The logo's own walnut brown carries the opening and the close; cream and oat between.
-     Bricolage Grotesque with Figtree; colours checked with tasteskill start.mjs brand.
-     Opening (ScrollCraft pin): the six cakes in a wreath round the logo; scrolling turns
-     the wreath open and flies the logo up into the bar. The cakes: a dealt deck of cards,
-     each landing on the one before. The message: a sentence you finish, piped on the cake
-     as you type. Pickup: the four days set large, each one a way into the order. Close
-     (pin): the slogan assembling word by word. Same order system as the live page. -->
+<!-- Walnut Bakery, Christmas 2026: "the shop window" (main page since 4 Dec 2026;
+     earlier designs: git tags walnut-v3 and walnut-wreath).
+     The logo's own walnut brown with the bakery's photographs behind it: a soft, warm
+     glow of the photo under the opening, the Ribbon Vanilla in an arched window, the
+     slogan on two ribbons tied across the page, a glow of each cake behind the deck of
+     cards, the message cake standing out of an arched window, the close over a dark
+     photograph. Bricolage Grotesque with Figtree. Same order system as before. -->
 
 <a class="skip" href="#cakes">Skip to the cakes</a>
 
@@ -51,31 +50,46 @@
 
 <main id="top">
 
-  <!-- OPENING · pinned. The wreath turns and opens; the logo flies into the bar. -->
-  <section class="open" data-sc-act="pin" data-sc-span="1.9" data-hero data-enter>
-    <div data-sc-stage class="open__stage" data-sc-verify-state="0">
-      <div class="open__grid">
-        <div class="open__copy" data-hero-copy>
-          <p class="open__notice" data-rise data-notice-text>Pre-orders close on 23 December</p>
-          <h1 class="open__title" data-rise>Christmas cakes, made to order</h1>
-          <p class="open__facts" data-rise>Six cakes from <strong>RM 118</strong> · collect <strong>23 to 26 December</strong> · pay when you collect</p>
-          <div class="open__actions" data-rise>
-            <button class="btn btn--light" type="button" data-open-sheet data-closed-hide>Pre-order a cake</button>
-            <a class="link link--light" href="#cakes">See the six <span aria-hidden="true">→</span></a>
-          </div>
-          <p class="open__closed" data-closed-show hidden></p>
+  <!-- OPENING · the shop window. A soft, warm photograph under the logo's brown for
+       the ground; the Ribbon Vanilla in an arched window that wipes up on load; the logo
+       large, and it flies up into the bar as you scroll. -->
+  <section class="open" data-hero data-enter aria-labelledby="open-title">
+    <div class="open__ground" aria-hidden="true"><img src="assets/xmas/glow-ribbon.webp" width="480" height="525" alt="" data-ground></div>
+    <div class="open__grid">
+      <div class="open__copy" data-hero-copy>
+        <div class="open__brand" data-rise data-logo-slot><img class="open__logo" src="assets/brand/logo-white.webp" width="720" height="584" alt="Walnut Bakery: Just one... not enough!" data-hero-logo></div>
+        <p class="open__notice" data-rise data-notice-text>Pre-orders close on 23 December</p>
+        <h1 id="open-title" class="open__title" data-rise>Christmas cakes, made to order</h1>
+        <p class="open__facts" data-rise>Six cakes from <strong>RM 118</strong> · collect <strong>23 to 26 December</strong> · pay when you collect</p>
+        <div class="open__actions" data-rise>
+          <button class="btn btn--light" type="button" data-open-sheet data-closed-hide>Pre-order a cake</button>
+          <a class="link link--light" href="#cakes">See the six <span aria-hidden="true">→</span></a>
         </div>
-        <div class="open__ring" data-ring></div>
+        <p class="open__closed" data-closed-show hidden></p>
       </div>
-      <p class="open__reveal" data-hero-reveal aria-hidden="true">Order by 23 December.<br>Collect 23 to 26 December.</p>
-      <ul class="wreath" data-wreath aria-label="The six cakes"></ul>
-      <img class="open__logo" src="assets/brand/logo-white.webp" width="720" height="584" alt="Walnut Bakery: Just one... not enough!" data-hero-logo>
+      <div class="open__window" data-window>
+        <figure class="arch" data-arch>
+          <img src="assets/xmas/photo-ribbon-1200.webp" srcset="assets/xmas/photo-ribbon-700.webp 700w, assets/xmas/photo-ribbon-1200.webp 1200w" sizes="(max-width: 860px) 62vw, 40vw" width="1200" height="1313" alt="The Ribbon Vanilla cake on a wooden table with lanterns and pine" fetchpriority="high" data-arch-img>
+        </figure>
+        <div class="badge" data-badge aria-hidden="true">
+          <svg viewBox="0 0 200 200"><defs><path id="badge-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#badge-ring" textLength="462">Christmas pre-orders · Walnut Bakery · </textPath></text></svg>
+          <span class="badge__mid">from<strong>RM 118</strong></span>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- THE RIBBON · the bakery's own line on two bands tied across the page. They slide
+       with your scroll and lean with its speed. -->
+  <div class="ribbon" data-ribbon aria-hidden="true">
+    <div class="ribbon__band ribbon__band--b"><div class="ribbon__row" data-row="1"></div></div>
+    <div class="ribbon__band ribbon__band--a"><div class="ribbon__row" data-row="-1"></div></div>
+  </div>
+
   <!-- THE CAKES · a deck: each card slides up and lands on the one before, which
-       settles back underneath. -->
+       settles back underneath. Behind it, a soft glow of the cake on top. -->
   <section class="deck" id="cakes" aria-labelledby="deck-title">
+    <div class="deck__glow" aria-hidden="true"><div class="deck__amb" data-amb></div></div>
     <div class="deck__head wrap">
       <h2 id="deck-title" class="h2" data-sc-in>The Christmas six</h2>
       <p class="deck__sub" data-sc-in>1 to 1.3kg each · a message on the board, free · pay when you collect</p>
@@ -99,6 +113,7 @@
         <button class="btn btn--primary" type="button" data-try-add data-closed-hide>Add this cake with my message</button>
       </div>
       <figure class="note__fig">
+        <div class="note__arch" aria-hidden="true"><img src="assets/xmas/glow-reindeer.webp" width="480" height="525" alt="" loading="lazy" data-try-glow></div>
         <div class="cakeplaque" data-try-cake>
           <img src="assets/xmas/reindeer-900.webp" width="900" height="1029" alt="" data-try-img>
           <span class="plaque" aria-hidden="true"><span class="plaque__text" data-try-text></span></span>
@@ -107,8 +122,9 @@
     </div>
   </section>
 
-  <!-- PICKUP · four days, set large; each one opens the order on that day. -->
+  <!-- PICKUP · four days as calendar pages; each one opens the order on that day. -->
   <section class="pickup" id="pickup" aria-labelledby="pickup-title">
+    <div class="pickup__glow" aria-hidden="true"><img src="assets/xmas/glow-tiramisu.webp" width="480" height="480" alt="" loading="lazy"></div>
     <div class="wrap">
       <div class="pickup__head">
         <h2 id="pickup-title" class="h2" data-sc-in>Pickup days</h2>
@@ -123,9 +139,10 @@
     </div>
   </section>
 
-  <!-- CLOSE · pinned; the slogan assembles word by word as the band arrives. -->
+  <!-- CLOSE · pinned; over a darkened photograph, the slogan assembles word by word. -->
   <section class="close" data-sc-act="pin" data-sc-span="1.35">
     <div data-sc-stage class="close__stage" data-close-stage>
+      <div class="close__photo" aria-hidden="true"><img src="assets/xmas/photo-yule-log-1200.webp" srcset="assets/xmas/photo-yule-log-700.webp 700w, assets/xmas/photo-yule-log-1200.webp 1200w" sizes="100vw" width="1200" height="1200" alt="" loading="lazy" data-close-photo></div>
       <div class="close__inner">
         <p class="close__slogan" data-slogan>Just one… <span>not enough!</span></p>
         <p class="close__count" data-close-late data-countdown>Pre-orders close on 23 December</p>

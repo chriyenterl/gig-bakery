@@ -157,3 +157,21 @@ Files: `new/index.html`, `css/walnut-new.css`, `js/walnut-new.js`; same season.j
 **4 Dec 2026, later: the owner chose this design ("Use the new one").** It is now `index.html`
 (`css/walnut.css`, `js/walnut.js`); `new/` forwards to the main page; the previous design is git tag
 `walnut-v3`. `css/christmas.css` stays for `orders.html` and `credits.html`.
+
+## Design 3, "the shop window" (4 Dec 2026, evening)
+
+The owner: the wreath page felt "a bit too plain"; wanted pictures in the background and "a bit of a
+design", did not like the cakes moving round the logo, and liked the moving tagline ribbon from
+`walnut-v3`. So, on the same page and order system:
+- Opening: the logo's brown over a soft, blurred photo of the bakery's own Christmas table; the Ribbon
+  Vanilla in an arched window (wipes up on load) with a thin frame and a round "from RM 118" sticker
+  that turns as you scroll; the logo large over the words, flying into the bar as you scroll.
+- The ribbon: "Just one… not enough!" with a cake between repeats, on two bands crossing like the
+  ribbon on a cake box, sliding with the scroll and leaning with its speed (the `walnut-v3` motion).
+- The cakes: the deck of cards (paper, tan, oat) over a blurred glow of the cake on top.
+- The message: on cream; the cake stands out of an arched window holding its own glow.
+- Pickup: the four days as calendar pages over a soft oat glow.
+- Close: the slogan over a darkened photograph of the Yule Log table.
+The blurred glows (`assets/xmas/glow-*.webp`) are made from the owner's photos in Chrome (`lab/make-glow.mjs`, kept out of the repo).
+The wreath design is git tag `walnut-wreath`.
+

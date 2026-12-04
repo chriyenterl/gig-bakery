@@ -1,5 +1,5 @@
-// Walnut Bakery, Christmas ("the wreath and the deck"): page code for index.html.
-// Builds the wreath, the deck, the message try-out, the pickup days and the order
+// Walnut Bakery, Christmas ("the shop window"): page code for index.html.
+// Builds the ribbon, the deck, the message try-out, the pickup days and the order
 // sheet from js/season.js; drives the motion from the scroll; same order system
 // (rules.js + store.js) as the staff list and the server.
 
@@ -30,10 +30,19 @@ const N = MENU.length;
 
 // ------------------------------------------------------------- build ----
 
-$('[data-wreath]').innerHTML = MENU.map((m, i) => `
-  <li data-w="${i}"><button type="button" data-open-detail="${m.id}" aria-label="${esc(m.name)}, ${fmtRM(m.price)}. See it up close"><img src="${cut(m, 440)}" srcset="${cut(m, 440)} 440w, ${cut(m, 900)} 900w" sizes="(max-width: 860px) 140px, 320px" width="440" height="${hAt(m, 440)}" alt="" decoding="async"></button></li>`).join('');
+// The ribbon: the bakery's own line, "Just one... not enough!", with a cake between
+// each repeat. Three copies long so it can loop without a seam.
+const glow = (m) => `${A}glow-${m.img}.webp`;
+(function ribbon() {
+  const line = (list) => list.map((m) => `<span>Just one<em>…</em> not enough!</span><img src="${cut(m, 440)}" width="440" height="${hAt(m, 440)}" alt="" decoding="async">`).join('');
+  $('[data-row="-1"]').innerHTML = line(MENU).repeat(3);
+  $('[data-row="1"]').innerHTML = line(MENU.slice().reverse()).repeat(3);
+})();
 
-const TONES = ['paper', 'oat', 'walnut'];
+// The glow behind the deck: each cake's photograph, blurred.
+$('[data-amb]').innerHTML = MENU.map((m, i) => `<img src="${glow(m)}" width="480" height="${photoH(m) === 1200 ? 480 : 525}" alt="" ${i ? 'loading="lazy"' : ''} decoding="async"${i ? '' : ' class="is-on"'}>`).join('');
+
+const TONES = ['paper', 'tan', 'oat'];
 $('[data-deck]').innerHTML = MENU.map((m, i) => `
   <li class="dcard" data-card="${i}" data-tone="${TONES[i % 3]}" style="--i:${i}">
     <article class="dcard__in" aria-labelledby="dc-${m.id}">
@@ -86,7 +95,7 @@ $('[data-days-big]').innerHTML = SEASON.pickupDays.map((d, i) => {
   const wd = new Date(Date.UTC(y, mo - 1, day)).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
   const ok = open && available.has(d);
   const go = ok ? 'Pre-order for this day <span aria-hidden="true">→</span>' : open ? 'Too late to pre-order' : 'Pre-orders are closed';
-  return `<li style="--d:${i}"><button class="day" type="button" data-day="${d}"${ok ? '' : ' aria-disabled="true"'} aria-label="${day} December, ${wd}. ${ok ? 'Pre-order for this day' : open ? 'Too late to pre-order' : 'Pre-orders are closed'}"><span class="days__n" aria-hidden="true">${day}</span><span class="days__d" aria-hidden="true">${wd}</span><span class="days__go" aria-hidden="true">${go}</span></button></li>`;
+  return `<li style="--d:${i}"><button class="day" type="button" data-day="${d}"${ok ? '' : ' aria-disabled="true"'} aria-label="${day} December, ${wd}. ${ok ? 'Pre-order for this day' : open ? 'Too late to pre-order' : 'Pre-orders are closed'}"><span class="days__m" aria-hidden="true">December</span><span class="days__n" aria-hidden="true">${day}</span><span class="days__d" aria-hidden="true">${wd}</span><span class="days__go" aria-hidden="true">${go}</span></button></li>`;
 }).join('');
 
 // The countdown is real: days left until the deadline in season.js.
@@ -135,92 +144,70 @@ const root = document.documentElement;
 const bar = $('[data-bar]');
 const barLogo = $('[data-bar-logo]');
 const hero = $('[data-hero]');
-const heroStage = $('.open__stage', hero);
-const ring = $('[data-ring]');
-const wreathItems = $$('[data-w]');
+const logoSlot = $('[data-logo-slot]');
 const heroLogo = $('[data-hero-logo]');
-const heroCopy = $('[data-hero-copy]');
-const heroReveal = $('[data-hero-reveal]');
+const archImg = $('[data-arch-img]');
+const badge = $('[data-badge]');
+const ground = $('[data-ground]');
+const ribbonEl = $('[data-ribbon]');
+const rows = $$('[data-row]', ribbonEl);
 const deckList = $('[data-deck]');
+const ambs = $$('[data-amb] img');
 const cards = $$('[data-card]');
 const cardIns = cards.map((c) => $('.dcard__in', c));
 const messageAct = $('#message');
 const closeAct = $('.close');
 const closeLate = $$('[data-close-late]');
+const closePhoto = $('[data-close-photo]');
 const readP = (el) => parseFloat(el.style.getPropertyValue('--sc-p')) || 0;
 const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > -innerHeight * 0.2 && r.top < innerHeight * 1.2; };
 const pinP = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
-// THE OPENING. Six cakes in a ring round the logo. They are dealt out from the
-// middle on load and turn slowly; scrolling turns the ring open (it grows past the
-// edges of the screen) while the logo flies up into the bar and the dates come up.
-let G = null;
-function heroMeasure() {
-  const st = heroStage.getBoundingClientRect(), r = ring.getBoundingClientRect(), bl = barLogo.getBoundingClientRect();
-  const S = r.width;
-  G = {
-    cx: r.left - st.left + S / 2, cy: r.top - st.top + S / 2,
-    R: S * 0.355, cake: S * 0.27, logoW: S * 0.4,
-    tx: bl.left, ty: bl.top, tw: bl.width,
-  };
-  G.logoH = (G.logoW * 584) / 720;
-  wreathItems.forEach((li) => { li.style.width = li.style.height = G.cake.toFixed(1) + 'px'; });
-  heroLogo.style.width = G.logoW.toFixed(1) + 'px';
+// THE OPENING. The page itself scrolls; as it does, the logo flies from over the
+// words into the bar, the photograph drifts inside its arched window and the sticker
+// turns. On phones the logo is in the bar from the start.
+let logoLanded = null;
+function setLanded(v) {
+  if (v === logoLanded) return;
+  logoLanded = v;
+  barLogo.style.opacity = v ? '1' : '0';
+  heroLogo.style.visibility = v ? 'hidden' : '';
 }
-const t0 = performance.now();
-let spin = 0, px = 0, py = 0, tpx = 0, tpy = 0, logoLanded = false;
-if (finePointer && !reduce) {
-  heroStage.addEventListener('pointermove', (e) => {
-    tpx = (e.clientX / innerWidth) * 2 - 1;
-    tpy = (e.clientY / innerHeight) * 2 - 1;
+function heroFrame() {
+  const y = Math.max(0, scrollY);
+  // The logo (not on phones, where its slot is hidden).
+  if (logoSlot.offsetParent) {
+    const sl = logoSlot.getBoundingClientRect(), bl = barLogo.getBoundingClientRect();
+    const kl = reduce ? 0 : ease(clamp(y / (innerHeight * 0.2)));
+    const sc = lerp(1, bl.width / sl.width, kl);
+    heroLogo.style.transform = `translate3d(${(kl * (bl.left - sl.left)).toFixed(1)}px, ${(kl * (bl.top - sl.top)).toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+    setLanded(kl >= 0.995 || sl.bottom < bar.offsetHeight * 0.6);
+  } else setLanded(true);
+  if (reduce) return;
+  // The photograph sinks a little slower than the page; the ground slower still.
+  archImg.style.setProperty('--py', `${(y * 0.12).toFixed(1)}px`);
+  ground.style.transform = `translateY(${(y * 0.3).toFixed(1)}px) scale(1.12)`;
+  badge.style.setProperty('--spin', `${(-y * 0.18).toFixed(1)}deg`);
+}
+
+// THE RIBBON slides with the scroll, one band each way, leaning with its speed and
+// drifting slowly when the page is still.
+let lastY = scrollY, vel = 0, skew = 0, drift = 0, unitW = [];
+const measureRows = () => { unitW = rows.map((r) => r.scrollWidth / 3); };
+addEventListener('resize', measureRows);
+if (document.fonts) document.fonts.ready.then(measureRows);
+function ribbonFrame(dt) {
+  if (!unitW.length || !unitW[0]) measureRows();
+  const dy = scrollY - lastY;
+  lastY = scrollY;
+  vel += (dy - vel) * 0.12;
+  skew += (clamp(vel * 0.35, -9, 9) - skew) * 0.14;
+  if (!reduce) drift += dt * 0.03;
+  rows.forEach((r, i) => {
+    const dir = +r.dataset.row, u = unitW[i] || 1;
+    const x = reduce ? u * 0.2 : ((((scrollY * 0.5 + drift) * dir) % u) + u) % u;
+    r.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0) skewX(${(reduce ? 0 : -skew * dir).toFixed(2)}deg)`;
   });
-  heroStage.addEventListener('pointerleave', () => { tpx = 0; tpy = 0; });
-}
-function heroFrame(now, dt) {
-  if (!G) heroMeasure();
-  const p = pinP(hero);
-  const k = reduce ? 0 : ease(clamp((p - 0.03) / 0.85));
-  const kl = reduce ? 0 : ease(clamp((p - 0.03) / 0.62));
-  const t = now - t0;
-  if (!reduce) spin += dt * 0.0035;
-  px += (tpx - px) * 0.06;
-  py += (tpy - py) * 0.06;
-
-  // The ring.
-  for (let i = 0; i < N; i++) {
-    const e = reduce ? 1 : easeOut(clamp((t - 250 - i * 110) / 1000));
-    const theta = ((-90 + i * 60 + spin + k * 120 - (1 - e) * 50) * Math.PI) / 180;
-    const R = G.R * e * (1 + 2.1 * k * k);
-    const depth = 0.6 + ((i * 37) % 10) / 20;
-    const x = G.cx + Math.cos(theta) * R + px * 16 * depth;
-    const y = G.cy + Math.sin(theta) * R + py * 12 * depth;
-    const s = (0.35 + 0.65 * e) * (1 + 0.75 * k);
-    const tilt = Math.sin(theta + i) * 7 * (1 - k) + (1 - e) * -30;
-    const li = wreathItems[i];
-    li.style.transform = `translate3d(${(x - G.cake / 2).toFixed(1)}px, ${(y - G.cake / 2).toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${s.toFixed(3)})`;
-    li.style.opacity = (e * (1 - clamp((k - 0.62) / 0.3))).toFixed(3);
-  }
-
-  // The logo: from the middle of the ring to the bar.
-  const le = reduce ? 1 : easeOut(clamp((t - 100) / 1100));
-  const sc = lerp(1, G.tw / G.logoW, kl) * (0.85 + 0.15 * le);
-  const lw = G.logoW * sc, lh = G.logoH * sc;
-  const x0 = G.cx - lw / 2 - px * 6, y0 = G.cy - lh / 2 - py * 5;
-  const lx = lerp(x0, G.tx, kl), ly = lerp(y0, G.ty, kl);
-  heroLogo.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
-  const landed = kl >= 0.995 || hero.getBoundingClientRect().bottom <= 0;
-  heroLogo.style.opacity = landed ? '0' : le.toFixed(3);
-  if (landed !== logoLanded) { logoLanded = landed; barLogo.style.opacity = landed ? '1' : '0'; }
-
-  // The words step back; the dates come up in the middle of the open ring.
-  const fade = clamp(k * 2.6);
-  heroCopy.style.opacity = (1 - fade).toFixed(3);
-  heroCopy.style.transform = `translateY(${(-fade * 40).toFixed(1)}px)`;
-  heroCopy.toggleAttribute('inert', fade > 0.6);
-  const rv = clamp((k - 0.38) / 0.32);
-  heroReveal.style.opacity = rv.toFixed(3);
-  heroReveal.style.transform = `scale(${(0.9 + 0.1 * easeOut(rv)).toFixed(4)})`;
-  heroStage.setAttribute('data-sc-verify-state', String(Math.round(k * 24)));
 }
 
 // THE DECK. Each card is sticky a little lower than the one before. As it rises it
@@ -243,7 +230,16 @@ function deckFrame() {
     cardIns[i].style.setProperty('--dim', (0.4 * under).toFixed(3));
     cards[i].toggleAttribute('inert', under > 0.5);
   }
+  // The glow behind follows the card on top.
+  let top = 0;
+  for (let i = 1; i < N; i++) if (land[i] > 0.55) top = i;
+  if (top !== ambOn) {
+    ambs[ambOn].classList.toggle('is-on', false);
+    ambs[top].classList.toggle('is-on', true);
+    ambOn = top;
+  }
 }
+let ambOn = 0;
 // The cards' resting places: the deck list starts at its own top; each card is one
 // card height plus its gap further down.
 function goToCard(i, smooth = !reduce) {
@@ -276,6 +272,7 @@ function closeFrame() {
   const r = closeAct.getBoundingClientRect();
   const k = clamp(1 - r.top / innerHeight);
   const n = sloganWords.length;
+  if (!reduce) closePhoto.style.setProperty('--z', (1.14 - 0.14 * ease(k)).toFixed(4));
   sloganWords.forEach((w, i) => {
     const v = reduce ? 1 : ease(clamp((k - 0.28 - i * 0.07) / 0.3));
     w.style.transform = `translateY(${((1 - v) * 160).toFixed(1)}%)`;
@@ -307,17 +304,19 @@ let barDark = null;
 function barFrame() {
   const bh = bar.offsetHeight;
   const hr = hero.getBoundingClientRect(), cr = closeAct.getBoundingClientRect();
-  const dark = hr.bottom > bh * 0.5 || (cr.top < bh * 0.5 && cr.bottom > bh);
+  // Over the opening only until the logo has landed, so the links never sit on the photograph.
+  const dark = (hr.bottom > bh * 0.5 && scrollY < innerHeight * 0.2) || (cr.top < bh * 0.5 && cr.bottom > bh);
   if (dark !== barDark) { barDark = dark; bar.classList.toggle('is-dark', dark); }
 }
 
-addEventListener('resize', () => { G = null; stickTop = []; });
+addEventListener('resize', () => { stickTop = []; });
 let mp = -1, lastT = performance.now();
 function frame(now) {
   const dt = Math.min(64, now - lastT);
   lastT = now;
-  if (inView(hero)) heroFrame(now, dt);
-  else if (!logoLanded) { logoLanded = true; barLogo.style.opacity = '1'; }
+  if (inView(hero)) heroFrame();
+  else setLanded(true);
+  if (inView(ribbonEl)) ribbonFrame(dt);
   if (inView(deckList)) deckFrame();
   if (inView(messageAct)) { const p = readP(messageAct); if (p !== mp) { mp = p; messageFrame(p); } }
   if (inView(closeAct)) closeFrame();
@@ -338,6 +337,7 @@ function setTryCake(id) {
   const img = $('[data-try-img]');
   img.src = cut(m, 900); img.height = m.h; img.alt = `${m.name} with a message plaque`;
   $('[data-try-name]').textContent = m.name;
+  $('[data-try-glow]').src = glow(m);
   $$('[data-try]').forEach((b) => b.setAttribute('aria-checked', b.dataset.try === id ? 'true' : 'false'));
 }
 function setTryText(text) {

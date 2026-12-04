@@ -2,7 +2,8 @@
 
 **Now: the Christmas season** (pre-order until 23 Dec, collect 23 to 26 Dec). The everyday
 bakery page is kept as git tag `everyday-v1`; the first Walnut Christmas design (photo wipes,
-slogan ribbon) as git tag `walnut-v3`. The old preview address `new/` now forwards to the main page.
+slogan ribbon) as git tag `walnut-v3`; the cakes-in-a-wreath design as git tag `walnut-wreath`.
+The old preview address `new/` now forwards to the main page.
 
 A scroll-driven ordering website for Walnut Bakery, built with the ScrollCraft skill and styled
 with tasteskill (minimal, warm browns, the bakery's own logo). It started as the sample
@@ -14,7 +15,7 @@ counter; nothing is charged online.
 
 | Page | What it is |
 |---|---|
-| `index.html` | The Christmas page (`css/walnut.css`, `js/walnut.js`): the six cakes in a wreath round the logo that opens as you scroll while the logo flies into the bar; the cakes as a dealt deck of cards; a message you finish as a sentence, piped live on a plaque; the four pickup days set large (tap one to start the order); the slogan word by word, with a live countdown. Ordering is a sheet over the page; each cake opens up close |
+| `index.html` | The Christmas page (`css/walnut.css`, `js/walnut.js`): "the shop window": the Ribbon Vanilla in an arched window over a soft, warm photo ground, the logo flying into the bar as you scroll; the slogan on two ribbons tied across the page that slide with the scroll; the cakes as a dealt deck of cards over a glow of each cake; a message you finish as a sentence, piped live on a cake standing out of an arched window; the four pickup days as calendar pages (tap one to start the order); over a dark photograph, the slogan word by word, with a live countdown. Ordering is a sheet over the page; each cake opens up close |
 | `orders.html` | The staff order list (passcode sign-in when it runs on the server) |
 | `credits.html` | Photo and video credits |
 
