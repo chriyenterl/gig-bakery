@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walnut Bakery · Christmas cakes to pre-order</title>
+<meta name="description" content="Six Christmas cakes from Walnut Bakery. Pre-order by 23 December, collect 23 to 26 December, pay when you collect.">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#845A50">
+<meta property="og:title" content="Walnut Bakery · Christmas cakes to pre-order">
+<meta property="og:description" content="Just one... not enough! Six Christmas cakes, pre-order by 23 December.">
+<meta property="og:image" content="../assets/xmas/photo-ribbon-1200.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='16' fill='%23845A50'/><ellipse cx='16' cy='16' rx='11' ry='8' fill='none' stroke='%23F6EFE6' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Figtree:ital,wght@0,400..600;1,400..500&display=swap">
+<link rel="stylesheet" href="../scrollcraft.css">
+<link rel="stylesheet" href="../css/walnut-new.css">
+<link rel="preload" as="image" href="../assets/brand/logo-white.webp">
+<script src="../config.js"></script>
+<!-- Scripts on: the motion classes. Scripts off: everything shows, still. -->
+<script>document.documentElement.classList.add("enter", "m-enter");</script>
+</head>
+<body>
+<!-- Walnut Bakery, Christmas 2026, design 2 ("the wreath and the deck").
+     The logo's own walnut brown carries the opening and the close; cream and oat between.
+     Bricolage Grotesque with Figtree; colours checked with tasteskill start.mjs brand.
+     Opening (ScrollCraft pin): the six cakes in a wreath round the logo; scrolling turns
+     the wreath open and flies the logo up into the bar. The cakes: a dealt deck of cards,
+     each landing on the one before. The message: a sentence you finish, piped on the cake
+     as you type. Pickup: the four days set large, each one a way into the order. Close
+     (pin): the slogan assembling word by word. Same order system as the live page. -->
+
+<a class="skip" href="#cakes">Skip to the cakes</a>
+
+<header class="bar is-dark" data-bar>
+  <a class="bar__logo" href="#top" data-bar-logo aria-label="Walnut Bakery, back to top">
+    <img class="bar__logo-w" src="../assets/brand/logo-white.webp" width="720" height="584" alt="">
+    <img class="bar__logo-b" src="../assets/brand/logo-brown.webp" width="360" height="291" alt="">
+  </a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#cakes">The cakes</a>
+    <a href="#message">Your message</a>
+    <a href="#pickup">Pickup</a>
+  </nav>
+  <button class="btn btn--primary bar__order" type="button" data-open-sheet>Pre-order a cake<span class="bar__num" data-bar-count></span></button>
+</header>
+
+<main id="top">
+
+  <!-- OPENING · pinned. The wreath turns and opens; the logo flies into the bar. -->
+  <section class="open" data-sc-act="pin" data-sc-span="1.9" data-hero data-enter>
+    <div data-sc-stage class="open__stage" data-sc-verify-state="0">
+      <div class="open__grid">
+        <div class="open__copy" data-hero-copy>
+          <p class="open__notice" data-rise data-notice-text>Pre-orders close on 23 December</p>
+          <h1 class="open__title" data-rise>Christmas cakes, made to order</h1>
+          <p class="open__facts" data-rise>Six cakes from <strong>RM 118</strong> · collect <strong>23 to 26 December</strong> · pay when you collect</p>
+          <div class="open__actions" data-rise>
+            <button class="btn btn--light" type="button" data-open-sheet data-closed-hide>Pre-order a cake</button>
+            <a class="link link--light" href="#cakes">See the six <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="open__closed" data-closed-show hidden></p>
+        </div>
+        <div class="open__ring" data-ring></div>
+      </div>
+      <p class="open__reveal" data-hero-reveal aria-hidden="true">Order by 23 December.<br>Collect 23 to 26 December.</p>
+      <ul class="wreath" data-wreath aria-label="The six cakes"></ul>
+      <img class="open__logo" src="../assets/brand/logo-white.webp" width="720" height="584" alt="Walnut Bakery: Just one... not enough!" data-hero-logo>
+    </div>
+  </section>
+
+  <!-- THE CAKES · a deck: each card slides up and lands on the one before, which
+       settles back underneath. -->
+  <section class="deck" id="cakes" aria-labelledby="deck-title">
+    <div class="deck__head wrap">
+      <h2 id="deck-title" class="h2" data-sc-in>The Christmas six</h2>
+      <p class="deck__sub" data-sc-in>1 to 1.3kg each · a message on the board, free · pay when you collect</p>
+    </div>
+    <ol class="deck__cards" data-deck></ol>
+  </section>
+
+  <!-- YOUR MESSAGE · a sentence you finish; the plaque fills in as you type. -->
+  <section class="note" id="message" data-sc-act="flow" aria-labelledby="note-title">
+    <div class="wrap note__grid">
+      <div class="note__copy">
+        <h2 id="note-title" class="note__kicker">A message on your cake, free</h2>
+        <p class="note__sentence">
+          <label for="try-input">Pipe</label>
+          <span class="note__field"><input class="note__input" id="try-input" maxlength="24" placeholder="Merry Christmas, Mak" autocomplete="off" data-try-input></span>
+          <span>on my</span>
+          <strong class="note__cake" data-try-name>Golden Reindeer</strong>
+        </p>
+        <div class="note__cakes" role="radiogroup" aria-label="Which cake" data-try-cakes></div>
+        <p class="note__meta"><span data-try-count>0/24</span> letters · white chocolate on a dark chocolate plaque</p>
+        <button class="btn btn--primary" type="button" data-try-add data-closed-hide>Add this cake with my message</button>
+      </div>
+      <figure class="note__fig">
+        <div class="cakeplaque" data-try-cake>
+          <img src="../assets/xmas/reindeer-900.webp" width="900" height="1029" alt="" data-try-img>
+          <span class="plaque" aria-hidden="true"><span class="plaque__text" data-try-text></span></span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PICKUP · four days, set large; each one opens the order on that day. -->
+  <section class="pickup" id="pickup" aria-labelledby="pickup-title">
+    <div class="wrap">
+      <div class="pickup__head">
+        <h2 id="pickup-title" class="h2" data-sc-in>Pickup days</h2>
+        <p class="pickup__sub" data-sc-in>10am to 6pm, in two-hour slots. Pick a day to start your pre-order.</p>
+      </div>
+      <ol class="days" data-days-big></ol>
+      <dl class="rows">
+        <div><dt>Order by</dt><dd>23 December, 11:59pm, at least a day before you collect</dd></div>
+        <div><dt>Paying</dt><dd>At the counter when you collect. Nothing is charged online.</dd></div>
+        <div><dt>From 24 December</dt><dd>Ready-made Christmas cakes at our outlets, while stock lasts</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CLOSE · pinned; the slogan assembles word by word as the band arrives. -->
+  <section class="close" data-sc-act="pin" data-sc-span="1.35">
+    <div data-sc-stage class="close__stage" data-close-stage>
+      <div class="close__inner">
+        <p class="close__slogan" data-slogan>Just one… <span>not enough!</span></p>
+        <p class="close__count" data-close-late data-countdown>Pre-orders close on 23 December</p>
+        <button class="btn btn--light btn--big" type="button" data-open-sheet data-closed-hide data-close-late>Pre-order a cake</button>
+      </div>
+      <footer class="foot" data-close-late>
+        <img class="foot__logo" src="../assets/brand/logo-white.webp" width="720" height="584" alt="Walnut Bakery" loading="lazy">
+        <p>Cake names, sizes and prices are sample values until confirmed. Nothing is charged online.</p>
+        <p><a href="../credits.html">Credits</a> · <a href="../orders.html">Staff order list</a></p>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<!-- One cake, up close. -->
+<dialog class="detail" aria-labelledby="detail-title" data-detail>
+  <button class="x" type="button" data-close-detail aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <figure class="detail__photo"><img alt="" data-detail-img></figure>
+  <div class="detail__body">
+    <h2 id="detail-title" class="h2" data-detail-name></h2>
+    <p class="detail__meta" data-detail-meta></p>
+    <p class="detail__what" data-detail-what></p>
+    <div class="detail__actions">
+      <button class="btn btn--primary" type="button" data-detail-add data-closed-hide>Add to pre-order</button>
+      <button class="link" type="button" data-detail-message>Write a message <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- The order sheet. -->
+<dialog class="sheet" id="order" aria-labelledby="sheet-title" data-sheet>
+  <div class="sheet__head">
+    <h2 id="sheet-title" class="sheet__title">Your Christmas pre-order</h2>
+    <button class="x" type="button" data-close-sheet aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet__closed" data-closed-show hidden><p class="sheet__closedline"></p></div>
+  <div class="sheet__body" data-closed-hide>
+    <ul class="pick" data-pick aria-label="Christmas cakes"></ul>
+    <div class="docket">
+      <form class="docket__form" method="post" action="#" novalidate data-form>
+        <ol class="lines" data-lines aria-live="polite"></ol>
+        <p class="docket__empty" data-empty>Add a cake. You can write a message for its board here.</p>
+        <figure class="preview" data-preview hidden>
+          <div class="cakeplaque" data-preview-cake>
+            <img alt="" data-preview-img>
+            <span class="plaque" aria-hidden="true"><span class="plaque__text" data-preview-text></span></span>
+          </div>
+          <figcaption class="preview__cap" data-preview-cap></figcaption>
+        </figure>
+        <p class="docket__total"><span>Total</span> <strong data-total>RM 0</strong></p>
+        <p class="field__error" data-error="items" role="alert"></p>
+        <fieldset class="field"><legend class="field__label">Collect on</legend><div class="chips" data-days></div><p class="field__error" data-error="date" role="alert"></p></fieldset>
+        <fieldset class="field"><legend class="field__label">Time</legend><div class="chips" data-slots></div><p class="field__error" data-error="slot" role="alert"></p></fieldset>
+        <div class="field"><label class="field__label" for="f-name">Name</label><input class="field__input" id="f-name" name="name" autocomplete="name" maxlength="60" required><p class="field__error" data-error="name" role="alert"></p></div>
+        <div class="field"><label class="field__label" for="f-phone">WhatsApp number</label><input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 6789" maxlength="20" required><p class="field__error" data-error="phone" role="alert"></p></div>
+        <div class="field"><label class="field__label" for="f-notes">Notes <span class="field__opt">(optional)</span></label><textarea class="field__input" id="f-notes" name="notes" rows="2" maxlength="300" placeholder="Less sweet, or no candy cane, please"></textarea><p class="field__error" data-error="notes" role="alert"></p></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn--primary btn--wide" type="submit" data-submit>Place pre-order</button>
+        <p class="field__error" data-error="form" role="alert"></p>
+        <p class="docket__small">Pay at the counter when you collect. We'll WhatsApp you when it's ready.</p>
+      </form>
+      <div class="done" data-done hidden tabindex="-1">
+        <p class="stamp" aria-hidden="true">Ordered</p>
+        <h3 class="sheet__title">Pre-order <span data-done-code>WB-0000</span> is in.</h3>
+        <p class="done__line" data-done-when></p>
+        <p class="docket__small" data-done-mode></p>
+        <button class="btn btn--ghost" type="button" data-close-sheet>Done</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<nav class="actionbar" aria-label="Pre-order" data-actionbar>
+  <button class="btn btn--primary btn--wide" type="button" data-open-sheet>Pre-order a cake<span class="bar__num" data-bar-count2></span></button>
+</nav>
+
+<script src="../scrollcraft.js"></script>
+<script type="module" src="../js/walnut-new.js"></script>
+</body>
+</html>

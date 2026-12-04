@@ -135,3 +135,21 @@ The owner asked to "make it more interesting and cool with the movements".
   real findings fixed (contrast 7:1 on body text, content visible with scripts off, the
   countdown moved into the hero, grid lines, section heights, focus ring); five waived
   (moving slogan x2, the sample-prices note, the pinned six as the page's moment).
+
+## Design 2, "the wreath and the deck" (4 Dec 2026)
+
+Owner asked: "give me a totally new web design. use walnut bakery name, logo and tagline and colours".
+Built as a separate page at `new/` (live design at `/` untouched until the owner picks one).
+Files: `new/index.html`, `css/walnut-new.css`, `js/walnut-new.js`; same season.js, rules.js, store.js, staff list and server.
+
+- Opening (pinned): the six cakes in a wreath round the white logo on the logo's brown. They are dealt out
+  on load and turn slowly (and lean with the pointer). Scrolling opens the ring past the screen edges, the
+  logo flies up into the bar, and "Order by 23 December. Collect 23 to 26 December." comes up in the middle.
+- The cakes: a deck of six cards (cream, oat, deep walnut) that land on one another, each straightening
+  from a tilt; the one underneath settles back and dims.
+- Your message: a sentence you finish, "Pipe ___ on my Golden Reindeer", piped live on the plaque.
+- Pickup: 23, 24, 25, 26 set huge; tapping a day opens the order with that day chosen.
+- Close: "Just one… not enough!" huge, word by word, then the countdown, button and footer.
+- Type: Bricolage Grotesque (condensed, heavy) + Figtree. Checked at 1440×900, 1280×720, 390×844 and
+  with reduced motion (ScrollCraft shoot: no dead scroll, no contrast failures); demo order placed on desktop and phone and
+  seen on the staff list.
