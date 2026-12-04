@@ -1,7 +1,8 @@
 # Walnut Bakery: Christmas cake pre-orders
 
 **Now: the Christmas season** (pre-order until 23 Dec, collect 23 to 26 Dec). The everyday
-bakery page is kept as git tag `everyday-v1`.
+bakery page is kept as git tag `everyday-v1`; the first Walnut Christmas design (photo wipes,
+slogan ribbon) as git tag `walnut-v3`. The old preview address `new/` now forwards to the main page.
 
 A scroll-driven ordering website for Walnut Bakery, built with the ScrollCraft skill and styled
 with tasteskill (minimal, warm browns, the bakery's own logo). It started as the sample
@@ -13,7 +14,7 @@ counter; nothing is charged online.
 
 | Page | What it is |
 |---|---|
-| `index.html` | The Christmas page: the hero photograph wipes in; the six cakes wipe up one over another as you scroll (tap a name to jump); type a message and see it piped on a plaque; collecting; the deadline with a live countdown. Ordering is a sheet over the page; each cake opens up close |
+| `index.html` | The Christmas page (`css/walnut.css`, `js/walnut.js`): the six cakes in a wreath round the logo that opens as you scroll while the logo flies into the bar; the cakes as a dealt deck of cards; a message you finish as a sentence, piped live on a plaque; the four pickup days set large (tap one to start the order); the slogan word by word, with a live countdown. Ordering is a sheet over the page; each cake opens up close |
 | `orders.html` | The staff order list (passcode sign-in when it runs on the server) |
 | `credits.html` | Photo and video credits |
 
@@ -48,11 +49,11 @@ PATH=~/.gig-tools/node/bin:$PATH WRANGLER=~/.gig-tools/wrangler/node_modules/.bi
 
 Runs the server locally against a throwaway database with a fixed test date (14 checks:
 pricing, pickup days and slots, plaque messages, bot field, sign-in, lockout, status
-changes, the deadline). `server/tests/e2e.mjs` drives the real page
-and staff list in Chrome against a local server.
+changes, the deadline). With `E2E=1` and the site served on port 4500 it then runs
+`server/tests/e2e.mjs`, which drives the real page and staff list in Chrome against that local server.
 
-ScrollCraft's own checker (`shoot.mjs`) was run at 1440×900, 390×844, 360×640 and with
-reduced motion: no dead scroll, all text over the photos clears 4.5:1.
+ScrollCraft's own checker (`shoot.mjs`) was run at 1440×900, 1280×720, 390×844 and with
+reduced motion: no dead scroll, no contrast failures, no console errors.
 
 ## Files
 

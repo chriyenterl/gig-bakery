@@ -74,7 +74,7 @@ await late.route('**/config.js', (r) => r.fulfill({ contentType: 'text/javascrip
 await late.addInitScript(`{ const N = ${Date.parse('2026-12-24T09:00:00+08:00')}; const D = Date; Date = class extends D { constructor(...a) { a.length ? super(...a) : super(N); } static now() { return N; } }; }`);
 const lp = await late.newPage();
 await lp.goto(SITE + '/index.html');
-assert.match(await lp.textContent('.hero__closed'), /ready-made Christmas cakes are at our outlets/);
+assert.match(await lp.textContent('.open__closed'), /ready-made Christmas cakes are at our outlets/);
 assert.equal(await lp.isVisible('[data-add="ribbon"]'), false);
 console.log('  ok  from 24 Dec the page shows the outlets note and no ordering');
 

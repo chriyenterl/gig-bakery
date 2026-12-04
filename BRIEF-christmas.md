@@ -153,3 +153,7 @@ Files: `new/index.html`, `css/walnut-new.css`, `js/walnut-new.js`; same season.j
 - Type: Bricolage Grotesque (condensed, heavy) + Figtree. Checked at 1440×900, 1280×720, 390×844 and
   with reduced motion (ScrollCraft shoot: no dead scroll, no contrast failures); demo order placed on desktop and phone and
   seen on the staff list.
+
+**4 Dec 2026, later: the owner chose this design ("Use the new one").** It is now `index.html`
+(`css/walnut.css`, `js/walnut.js`); `new/` forwards to the main page; the previous design is git tag
+`walnut-v3`. `css/christmas.css` stays for `orders.html` and `credits.html`.

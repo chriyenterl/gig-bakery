@@ -1,8 +1,9 @@
-/* Walnut Bakery, Christmas, design 2: "the wreath and the deck".
+/* Walnut Bakery, Christmas: "the wreath and the deck" (index.html).
    Cream and oat grounds, walnut ink, the logo's own brown for the opening, a deeper
    walnut for the close. Bricolage Grotesque (condensed, heavy) for the display type,
    Figtree for reading. Motion: a wreath that turns open, a dealt deck of cards, words
-   that rise from their own edge; all of it from js/walnut-new.js and ScrollCraft. */
+   that rise from their own edge; all of it from js/walnut.js and ScrollCraft.
+   orders.html and credits.html still use css/christmas.css. */
 
 :root {
   --bg: #F6EFE6;        /* cream */
