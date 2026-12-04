@@ -138,24 +138,33 @@ em { font-style: italic; }
 .enter.entered [data-rise] { opacity: 1; transform: none; transition: opacity 800ms var(--ease) 500ms, transform 800ms var(--ease) 500ms; }
 
 /* ============================================================ THE SIX == */
+/* The photograph is in the exact middle of the screen, as tall as the screen
+   allows; the cake's words on its left, the list of six on its right. */
 .six__stage {
   top: var(--bar-h) !important; height: calc(100svh - var(--bar-h)) !important;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 96px; align-items: center;
-  padding: clamp(24px, 4vh, 48px) var(--edge); background: var(--bg); box-sizing: border-box;
+  --pad: clamp(16px, 3.2vh, 40px);
+  /* Two equal side columns keep the photograph exactly centred. */
+  display: grid; grid-template-columns: clamp(220px, 22vw, 320px) minmax(0, 1fr) clamp(220px, 22vw, 320px); grid-template-areas: "cards frame side";
+  align-items: center; column-gap: clamp(32px, 4vw, 72px);
+  padding: var(--pad) var(--gutter); background: var(--bg); box-sizing: border-box;
 }
-.six__text { order: 2; display: grid; grid-template-rows: auto 1fr auto; gap: 28px; height: 100%; max-height: 640px; align-self: center; }
-.six__title { font-family: var(--display); font-weight: 350; font-variation-settings: "opsz" 96, "SOFT" 60; font-size: clamp(32px, 3.3vw, 50px); line-height: 1.08; letter-spacing: -0.02em; }
+.six__frame {
+  grid-area: frame; position: relative; overflow: hidden; background: var(--surface);
+  width: min(100%, calc((100svh - var(--bar-h) - 2 * var(--pad)) / 1.1), 800px); aspect-ratio: 4 / 4.4; justify-self: center;
+}
+.six__cards { grid-area: cards; position: relative; width: 100%; height: min(480px, 100%); }
+.six__side { grid-area: side; width: 100%; display: grid; gap: 22px; align-content: center; }
+.six__title { font-family: var(--display); font-weight: 350; font-variation-settings: "opsz" 96, "SOFT" 60; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -0.02em; }
 .six__title em { color: var(--accent); }
-.six__cards { position: relative; min-height: 300px; }
-.scard { display: grid; gap: 16px; align-content: center; justify-items: start; }
+.scard { display: grid; gap: 14px; align-content: center; justify-items: start; }
 .scard + .scard { margin-top: 32px; }
 .enter .scard { position: absolute; inset: 0; margin: 0; }
-.scard__name { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 70; font-size: clamp(28px, 2.9vw, 44px); line-height: 1.05; letter-spacing: -0.025em; }
+.scard__name { font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 70; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.05; letter-spacing: -0.025em; will-change: transform; }
 .scard__meta { font-size: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .scard__meta strong { color: var(--ink); font-weight: 600; }
-.scard__what { font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 40ch; }
-.scard__actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
-.six__index { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 14px; }
+.scard__what { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 36ch; }
+.scard__actions { display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.six__index { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 12px; }
 .six__index button {
   position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0;
   background: none; border: 0; cursor: pointer; text-align: left; color: var(--muted); font: 400 15px/1.2 var(--text);
@@ -165,12 +174,20 @@ em { font-style: italic; }
 .six__index button::after { content: ""; position: absolute; left: 0; bottom: 6px; height: 1px; width: calc(var(--fill, 0) * 100%); background: var(--ink); }
 .six__index button[aria-current="true"] { color: var(--ink); font-weight: 500; }
 @media (hover: hover) and (pointer: fine) { .six__index button:hover { color: var(--ink); } }
-.six__frame { order: 1; position: relative; width: min(100%, calc((100svh - var(--bar-h) - 64px) / 1.1)); aspect-ratio: 4 / 4.4; align-self: center; justify-self: start; overflow: hidden; background: var(--surface); }
 .six__photo { position: absolute; inset: 0; }
 .enter .six__photo:not(:first-child) { clip-path: inset(100% 0 0 0); }
 .six__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transform-origin: 50% 65%; will-change: transform; }
-.scard__name { will-change: transform; }
 .six__open { position: absolute; inset: 0; background: none; border: 0; padding: 0; cursor: zoom-in; }
+
+/* Narrower screens: the photograph on the left at full height, the words and the list beside it. */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .six__stage { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "frame cards" "frame side"; row-gap: 16px; }
+  .six__stage { grid-template-columns: auto minmax(0, 1fr); }
+  .six__frame { width: auto; height: calc(100svh - var(--bar-h) - 2 * var(--pad)); align-self: center; }
+  .six__cards { justify-self: stretch; width: 100%; height: 100%; }
+  .six__side { justify-self: stretch; width: 100%; }
+  .six__title { display: none; }
+}
 
 /* ============================================================= TICKER == */
 .ticker { position: relative; z-index: 1; overflow: hidden; padding: clamp(28px, 5vw, 64px) 0; background: var(--bg); border-block: 1px solid var(--line); }
@@ -341,12 +358,11 @@ textarea.field__input { resize: vertical; min-height: 66px; }
   .hero__lede { font-size: 17px; }
   .hero__actions .btn { width: 100%; }
 
-  .six__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44% 1fr; gap: 14px; padding: 14px var(--gutter) 88px; align-items: stretch; }
-  .six__frame { order: -1; height: 100%; max-height: none; width: 100%; aspect-ratio: auto; align-self: stretch; }
-  .six__text { order: 2; gap: 10px; max-height: none; height: auto; min-height: 0; align-self: stretch; grid-template-rows: minmax(0, 1fr) auto; }
-  .six__cards { height: 100%; }
-  .six__title { display: none; }
-  .six__cards { min-height: 0; }
+  .six__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46% minmax(0, 1fr) auto; grid-template-areas: "frame" "cards" "side"; row-gap: 12px; padding: 14px var(--gutter) 88px; align-items: stretch; }
+  .six__frame { width: 100%; height: 100%; aspect-ratio: auto; justify-self: stretch; }
+  .six__cards { width: 100%; height: 100%; justify-self: stretch; }
+  .six__side { width: 100%; justify-self: stretch; gap: 0; }
+  .six__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .scard { gap: 8px; align-content: start; }
   .scard__name { font-size: clamp(30px, 9vw, 40px); }
   .scard__what { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

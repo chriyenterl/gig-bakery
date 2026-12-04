@@ -180,7 +180,9 @@ addEventListener('resize', () => { HB = null; hp = -1; });
 const N = MENU.length, START = 0.05, END = 0.95, SEG = (END - START) / (N - 1);
 const wipeFrom = (i) => START + (i - 1) * SEG + SEG * 0.45;
 const wipeTo = (i) => wipeFrom(i) + SEG * 0.55;
-const holdAt = (i) => (i === 0 ? START / 2 + wipeFrom(1) / 2 - 0.12 : clamp((wipeTo(i) + (i < N - 1 ? wipeFrom(i + 1) : 1)) / 2));
+// Where each cake sits fully in view, mid-way through its hold (the first one
+// just inside the pin, so the scene is already held in the middle of the screen).
+const holdAt = (i) => (i === 0 ? clamp(wipeFrom(1) * 0.6, 0.02) : clamp((wipeTo(i) + (i < N - 1 ? wipeFrom(i + 1) : 1)) / 2));
 const SHAPES = ['up', 'left', 'iris', 'diag', 'down'];
 function clipFor(shape, w) {
   const inv = ((1 - w) * 100).toFixed(2);
