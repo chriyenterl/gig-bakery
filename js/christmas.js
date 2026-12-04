@@ -70,10 +70,10 @@ if (!open) {
   // Calendar days in the bakery's own time: on 10 Dec, 23 Dec is 13 days away.
   const days = Math.round((Date.parse(SEASON.orderUntil.slice(0, 10)) - Date.parse(localNow().date)) / 86400000);
   let notice, close;
-  if (!open) { notice = SEASON.closedNote; close = 'Christmas pre-orders are closed'; }
-  else if (days <= 0) { notice = 'Christmas pre-orders close <strong>tonight at 11:59pm</strong>. Collect 23 to 26 December.'; close = 'Pre-orders close <strong>tonight</strong>'; }
-  else if (days === 1) { notice = 'Christmas pre-orders close <strong>tomorrow</strong>, 23 December. Collect 23 to 26 December.'; close = 'Pre-orders close <strong>tomorrow</strong>, 23 December'; }
-  else { notice = `Christmas pre-orders close in <strong>${days} days</strong>, on 23 December. Collect 23 to 26 December.`; close = `Pre-orders close in <strong>${days} days</strong>, on 23 December`; }
+  if (!open) { notice = 'Christmas pre-orders are closed'; close = 'Christmas pre-orders are closed'; }
+  else if (days <= 0) { notice = 'Pre-orders close <strong>tonight at 11:59pm</strong>'; close = 'Pre-orders close <strong>tonight</strong>'; }
+  else if (days === 1) { notice = 'Pre-orders close <strong>tomorrow</strong>, 23 December'; close = 'Pre-orders close <strong>tomorrow</strong>, 23 December'; }
+  else { notice = `Pre-orders close in <strong>${days} days</strong>, on 23 December`; close = `Pre-orders close in <strong>${days} days</strong>, on 23 December`; }
   $('[data-notice-text]').innerHTML = notice;
   $('[data-countdown]').innerHTML = close;
 })();
@@ -104,17 +104,18 @@ if (!open) {
   walk(h);
 })();
 
-// The ribbon of names, three copies long so it can loop without a seam.
+// The ribbon: the bakery's own line, "Just one... not enough!", with a cake
+// between each repeat. Three copies long so it can loop without a seam.
 (function ticker() {
-  const unit = (list) => list.map((m) => `<span>${esc(m.name)}</span><img src="${cut(m, 440)}" width="440" height="${hAt(m, 440)}" alt="" loading="lazy" decoding="async">`).join('');
-  $('[data-row="1"]').innerHTML = unit(MENU).repeat(3);
-  $('[data-row="-1"]').innerHTML = unit(MENU.slice().reverse()).repeat(3);
+  const line = (list) => list.map((m) => `<span>Just one<em>…</em> not enough!</span><img src="${cut(m, 440)}" width="440" height="${hAt(m, 440)}" alt="" decoding="async">`).join('');
+  $('[data-row="1"]').innerHTML = line(MENU).repeat(3);
+  $('[data-row="-1"]').innerHTML = line(MENU.slice().reverse()).repeat(3);
 })();
 
 window.ScrollCraft.mount(document.body);
 
 // The hero enters once.
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('entered')));
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('entered')));
 
 // --------------------------------------------------------- the scenes ---
 
@@ -202,8 +203,10 @@ function sixFrame(p) {
     // Words: the old name lifts away in the first half of the wipe, the new one
     // wipes in and settles in the second half, so the two never overlap.
     const inAmt = i === 0 ? 1 : clamp((w[i] - 0.4) / 0.6), outAmt = clamp(next / 0.55);
-    cards[i].style.clipPath = `inset(0 ${((1 - inAmt) * 100).toFixed(2)}% 0 0)`;
+    // Fully in: no clip at all, so a focus ring at the card's edge is not cut.
+    cards[i].style.clipPath = inAmt >= 1 ? 'none' : `inset(0 ${((1 - inAmt) * 100).toFixed(2)}% 0 0)`;
     cards[i].style.opacity = (1 - outAmt).toFixed(3);
+    cards[i].style.visibility = inAmt <= 0 || outAmt >= 1 ? 'hidden' : '';
     if (!reduce) cardNames[i].style.transform = `translateY(${((1 - inAmt) * 36 - outAmt * 22).toFixed(1)}px)`;
     cards[i].toggleAttribute('inert', !(inAmt > 0.5 && outAmt < 0.5));
     if (w[i] >= 0.5) now = i;
@@ -226,7 +229,7 @@ function goTo(i, smooth = !reduce) {
 }
 $('[data-six-index]').addEventListener('click', (e) => { const b = e.target.closest('[data-goto]'); if (b) goTo(+b.dataset.goto); });
 // Keyboard: a focused button in a card that is wiped away is brought on screen.
-$('[data-six-cards]').addEventListener('focusin', (e) => { const c = e.target.closest('[data-card]'); if (c && +c.dataset.card !== active) goTo(+c.dataset.card, false); });
+$('[data-six-cards]').addEventListener('focusin', (e) => { const c = e.target.closest('[data-card]'); if (c) goTo(+c.dataset.card, false); });
 
 // THE RIBBON. Slides with the scroll (the rows run opposite ways) and leans
 // with the scroll's speed; drifts slowly on its own while you read.
@@ -259,7 +262,7 @@ function closeFrame() {
   const cy = clamp((innerHeight - Math.max(0, r.top)) * 0.55, 0, H * 0.55);
   closeStage.style.clipPath = reduce || k >= 1 ? 'none' : `circle(${(ease(k) * Math.hypot(W, H) * 1.05).toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
   // The words come up once the circle has all but filled the screen.
-  const show = reduce ? 1 : clamp((k - 0.72) / 0.28);
+  const show = reduce ? 1 : clamp((k - 0.5) / 0.3);
   closeInner.style.opacity = show.toFixed(3);
   closeInner.style.transform = `translateY(${((1 - show) * 24).toFixed(1)}px)`;
   closeInner.toggleAttribute('inert', show < 0.5);

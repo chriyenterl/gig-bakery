@@ -130,3 +130,8 @@ The owner asked to "make it more interesting and cool with the movements".
   collecting rows come in one after another.
 - Reduced motion: no opening, no ribbon movement, no snow, no circle; everything static
   and readable.
+- 4 Dec, later: the moving ribbon now carries the bakery's own line, "Just one... not
+  enough!", with a cake between each repeat (the owner's request). Tasteskill gate round 2:
+  real findings fixed (contrast 7:1 on body text, content visible with scripts off, the
+  countdown moved into the hero, grid lines, section heights, focus ring); five waived
+  (moving slogan x2, the sample-prices note, the pinned six as the page's moment).
